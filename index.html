@@ -496,47 +496,79 @@
       transform: scale(1.25);
     }
 
-    /* ─── Cohesive, quiet micro-animations for project cards (GPU/SVG only) ─── */
-    @keyframes calmPulse {
-      0%, 100% { opacity: 0.35; transform: scale(1); }
-      50%      { opacity: 0.9;  transform: scale(1.18); }
+    /* ─── Unique, calm metaphor animations per project card (no repetitive dots) ─── */
+    @keyframes orbitTiltA {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes orbitTiltB {
+      from { transform: rotate(360deg); }
+      to   { transform: rotate(0deg); }
+    }
+    @keyframes clusterFire {
+      0%, 18%, 100% { fill-opacity: 0.14; stroke-opacity: 0.25; }
+      32%, 44%      { fill-opacity: 0.72; stroke-opacity: 0.85; }
+    }
+    @keyframes linkFire {
+      0%, 20%, 100% { stroke-opacity: 0.12; }
+      34%, 48%      { stroke-opacity: 0.62; }
+    }
+    @keyframes containerFloat {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-4px); }
+    }
+    @keyframes apiBar {
+      0%, 10%  { transform: scaleX(0.15); opacity: 0.25; }
+      55%, 75% { transform: scaleX(1);    opacity: 0.65; }
+      100%     { transform: scaleX(0.15); opacity: 0.25; }
+    }
+    @keyframes blueprintDraw {
+      0%, 10%  { stroke-dashoffset: 60; opacity: 0.18; }
+      45%, 82% { stroke-dashoffset: 0;  opacity: 0.62; }
+      100%     { stroke-dashoffset: 60; opacity: 0.18; }
+    }
+    @keyframes mdLineGrow {
+      0%, 12%  { transform: scaleX(0.12); opacity: 0.15; }
+      42%, 82% { transform: scaleX(1);    opacity: 0.58; }
+      100%     { transform: scaleX(0.12); opacity: 0.15; }
+    }
+    @keyframes gateLight {
+      0%, 12%, 100% { fill-opacity: 0.04; stroke-opacity: 0.24; }
+      26%, 46%      { fill-opacity: 0.22; stroke-opacity: 0.76; }
     }
 
-    @keyframes calmDash {
-      to { stroke-dashoffset: -28; }
-    }
+    .orbit-ring-a { transform-origin: 290px 140px; animation: orbitTiltA 26s linear infinite; }
+    .orbit-ring-b { transform-origin: 290px 140px; animation: orbitTiltB 42s linear infinite; }
 
-    @keyframes calmBreath {
-      0%, 100% { fill-opacity: 0.04; stroke-opacity: 0.24; }
-      50%      { fill-opacity: 0.14; stroke-opacity: 0.48; }
-    }
+    .cf-1 { animation: clusterFire 6s ease-in-out 0s infinite; }
+    .cf-2 { animation: clusterFire 6s ease-in-out 1.4s infinite; }
+    .cf-3 { animation: clusterFire 6s ease-in-out 2.8s infinite; }
+    .lf-1 { animation: linkFire 6s ease-in-out 0.6s infinite; }
+    .lf-2 { animation: linkFire 6s ease-in-out 2.0s infinite; }
 
-    @keyframes calmScan {
-      0%, 15%  { opacity: 0.18; }
-      35%, 55% { opacity: 0.68; }
-      75%, 100%{ opacity: 0.18; }
-    }
+    .c-float-1 { animation: containerFloat 5.4s ease-in-out 0s infinite; }
+    .c-float-2 { animation: containerFloat 5.4s ease-in-out 1.1s infinite; }
+    .c-float-3 { animation: containerFloat 5.4s ease-in-out 2.2s infinite; }
+    .api-bar   { transform-box: fill-box; transform-origin: left center; animation: apiBar 4.8s ease-in-out infinite; }
 
-    .anim-pulse {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: calmPulse 4.2s ease-in-out infinite;
-    }
+    .bp-draw   { stroke-dasharray: 60; animation: blueprintDraw 6.4s ease-in-out infinite; }
+    .bp-draw-2 { stroke-dasharray: 60; animation: blueprintDraw 6.4s ease-in-out 0.5s infinite; }
 
-    .anim-dash {
-      stroke-dasharray: 5 9;
-      animation: calmDash 4.8s linear infinite;
-    }
+    .md-grow-1 { transform-box: fill-box; transform-origin: left center; animation: mdLineGrow 5.8s ease-in-out 0s infinite; }
+    .md-grow-2 { transform-box: fill-box; transform-origin: left center; animation: mdLineGrow 5.8s ease-in-out 0.45s infinite; }
+    .md-grow-3 { transform-box: fill-box; transform-origin: left center; animation: mdLineGrow 5.8s ease-in-out 0.9s infinite; }
+    .md-sheet  { animation: containerFloat 6.2s ease-in-out infinite; }
 
-    .anim-breath-1 { animation: calmBreath 5.6s ease-in-out infinite; }
-    .anim-breath-2 { animation: calmBreath 5.6s ease-in-out 1.8s infinite; }
-
-    .anim-scan-1 { animation: calmScan 6s ease-in-out infinite; }
-    .anim-scan-2 { animation: calmScan 6s ease-in-out 1.2s infinite; }
+    .gate-1 { animation: gateLight 6.2s ease-in-out 0s infinite; }
+    .gate-2 { animation: gateLight 6.2s ease-in-out 1.6s infinite; }
+    .gate-3 { animation: gateLight 6.2s ease-in-out 3.2s infinite; }
 
     @media (prefers-reduced-motion: reduce) {
-      .orb, .ambient-orb-orbit, .featured-sheen,
-      .anim-pulse, .anim-dash, .anim-breath-1, .anim-breath-2, .anim-scan-1, .anim-scan-2 { animation: none; }
+      .orb, .featured-sheen, .orbit-ring-a, .orbit-ring-b,
+      .cf-1, .cf-2, .cf-3, .lf-1, .lf-2,
+      .c-float-1, .c-float-2, .c-float-3, .api-bar,
+      .bp-draw, .bp-draw-2, .md-grow-1, .md-grow-2, .md-grow-3, .md-sheet,
+      .gate-1, .gate-2, .gate-3 { animation: none; }
       html { scroll-behavior: auto; }
       .reveal { opacity: 1; transform: none; transition: none; }
       .cursor-glow { display: none; }
@@ -1340,22 +1372,24 @@
           <div class="featured-sheen" aria-hidden="true"></div>
           <div class="card-art" aria-hidden="true">
             <svg viewBox="0 0 420 280" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-              <circle cx="290" cy="140" r="118" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.2"/>
-              <g class="ambient-orb-orbit">
-                <circle cx="290" cy="140" r="84" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.3" stroke-dasharray="5 8"/>
-                <circle cx="374" cy="140" r="4.5" fill="currentColor" fill-opacity="0.5"/>
+              <!-- Tilted planetary orbit rings -->
+              <g transform="rotate(-14 290 140)">
+                <ellipse cx="290" cy="140" rx="126" ry="44" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/>
+                <ellipse cx="290" cy="140" rx="88" ry="30" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.1" stroke-dasharray="4 6"/>
               </g>
-              <circle cx="290" cy="140" r="48" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.5"/>
-              <rect x="252" y="106" width="76" height="68" rx="14" stroke="currentColor" stroke-opacity="0.45" fill="currentColor" fill-opacity="0.06" stroke-width="1.4"/>
-              <line x1="268" y1="128" x2="312" y2="128" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.4"/>
-              <line x1="268" y1="142" x2="300" y2="142" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.4"/>
-              <circle class="anim-pulse" cx="290" cy="158" r="5" fill="currentColor" fill-opacity="0.45"/>
-              <path d="M120 140 H252" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="5 5"/>
-              <path d="M290 22 V106" stroke="currentColor" stroke-opacity="0.18"/>
-              <path d="M290 174 V258" stroke="currentColor" stroke-opacity="0.18"/>
-              <circle cx="195" cy="84" r="6" stroke="currentColor" stroke-opacity="0.38" fill="currentColor" fill-opacity="0.1"/>
-              <circle cx="372" cy="84" r="9" stroke="currentColor" stroke-opacity="0.28"/>
-              <circle cx="356" cy="212" r="5" fill="currentColor" fill-opacity="0.28"/>
+              <g class="orbit-ring-a">
+                <circle cx="290" cy="140" r="102" stroke="currentColor" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="3 9"/>
+                <circle cx="392" cy="140" r="6" fill="#0071e3" fill-opacity="0.55"/>
+                <circle cx="392" cy="140" r="12" stroke="#0071e3" stroke-opacity="0.22" stroke-width="1"/>
+              </g>
+              <g class="orbit-ring-b">
+                <circle cx="290" cy="140" r="70" stroke="currentColor" stroke-opacity="0.14" stroke-width="1"/>
+                <circle cx="220" cy="140" r="4" fill="#0d9488" fill-opacity="0.62"/>
+              </g>
+              <!-- Central planet body with subtle latitude arcs -->
+              <circle cx="290" cy="140" r="34" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.42" stroke-width="1.4"/>
+              <ellipse cx="290" cy="140" rx="34" ry="11" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+              <ellipse cx="290" cy="140" rx="14" ry="34" stroke="currentColor" stroke-opacity="0.16" stroke-width="1"/>
             </svg>
           </div>
           <div class="card-content">
@@ -1410,18 +1444,27 @@
         <button class="card glass glass-interactive tilt-card reveal" style="--delay:80ms" type="button" data-project="mlops">
           <div class="card-art" aria-hidden="true">
             <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <path id="mlCurve" d="M20 170 C90 170, 100 70, 170 70 C240 70, 250 140, 320 95"/>
-              </defs>
-              <use href="#mlCurve" stroke="currentColor" stroke-opacity="0.38" stroke-width="2"/>
-              <path d="M20 190 C95 190, 120 105, 190 105 C255 105, 270 165, 320 130" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
-              <path d="M20 145 C80 135, 130 42, 200 48 C260 54, 280 95, 320 65" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="4 5"/>
-              <circle class="anim-pulse" cx="170" cy="70" r="5" fill="currentColor" fill-opacity="0.5"/>
-              <circle cx="242" cy="116" r="4" fill="currentColor" fill-opacity="0.35"/>
-              <circle cx="190" cy="105" r="4" fill="currentColor" fill-opacity="0.35"/>
-              <circle r="3.6" fill="#059669" fill-opacity="0.85">
-                <animateMotion dur="5.2s" repeatCount="indefinite"><mpath href="#mlCurve"/></animateMotion>
-              </circle>
+              <!-- Synaptic links firing left cluster -> center cluster -> right cluster -->
+              <g stroke="currentColor" stroke-width="1.3">
+                <line class="lf-1" x1="124" y1="68" x2="196" y2="54"/>
+                <line class="lf-1" x1="124" y1="68" x2="192" y2="112"/>
+                <line class="lf-1" x1="116" y1="124" x2="192" y2="112"/>
+                <line class="lf-1" x1="116" y1="124" x2="188" y2="164"/>
+                <line class="lf-2" x1="196" y1="54" x2="268" y2="86"/>
+                <line class="lf-2" x1="192" y1="112" x2="268" y2="86"/>
+                <line class="lf-2" x1="192" y1="112" x2="266" y2="146"/>
+                <line class="lf-2" x1="188" y1="164" x2="266" y2="146"/>
+              </g>
+              <!-- Cluster 1 (input) -->
+              <circle class="cf-1" cx="124" cy="68" r="8" fill="#059669" stroke="currentColor" stroke-width="1.2"/>
+              <circle class="cf-1" cx="116" cy="124" r="7" fill="#059669" stroke="currentColor" stroke-width="1.2"/>
+              <!-- Cluster 2 (hidden) -->
+              <circle class="cf-2" cx="196" cy="54" r="7.5" fill="#059669" stroke="currentColor" stroke-width="1.2"/>
+              <circle class="cf-2" cx="192" cy="112" r="9.5" fill="#059669" stroke="currentColor" stroke-width="1.2"/>
+              <circle class="cf-2" cx="188" cy="164" r="6.5" fill="#059669" stroke="currentColor" stroke-width="1.2"/>
+              <!-- Cluster 3 (output) -->
+              <circle class="cf-3" cx="268" cy="86" r="8.5" fill="#059669" stroke="currentColor" stroke-width="1.2"/>
+              <circle class="cf-3" cx="266" cy="146" r="7.5" fill="#059669" stroke="currentColor" stroke-width="1.2"/>
             </svg>
           </div>
           <div class="card-content">
@@ -1442,12 +1485,12 @@
           <div class="card-art" aria-hidden="true">
             <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
               <g stroke="currentColor" stroke-width="1.3">
-                <rect class="anim-breath-1" x="132" y="34" width="64" height="44" rx="8" stroke-opacity="0.28" fill="currentColor" fill-opacity="0.05"/>
-                <rect x="206" y="34" width="64" height="44" rx="8" stroke-opacity="0.2" fill="currentColor" fill-opacity="0.03"/>
-                <rect x="108" y="88" width="64" height="44" rx="8" stroke-opacity="0.36" fill="currentColor" fill-opacity="0.06"/>
-                <rect class="anim-breath-2" x="182" y="88" width="64" height="44" rx="8" stroke-opacity="0.32" fill="currentColor" fill-opacity="0.05"/>
-                <rect x="132" y="142" width="138" height="46" rx="10" stroke-opacity="0.42" fill="currentColor" fill-opacity="0.08"/>
-                <line class="anim-dash" x1="152" y1="165" x2="250" y2="165" stroke-opacity="0.42"/>
+                <rect class="c-float-1" x="132" y="34" width="64" height="44" rx="8" stroke-opacity="0.32" fill="currentColor" fill-opacity="0.06"/>
+                <rect class="c-float-2" x="206" y="34" width="64" height="44" rx="8" stroke-opacity="0.24" fill="currentColor" fill-opacity="0.04"/>
+                <rect class="c-float-3" x="108" y="88" width="64" height="44" rx="8" stroke-opacity="0.36" fill="currentColor" fill-opacity="0.06"/>
+                <rect class="c-float-1" x="182" y="88" width="64" height="44" rx="8" stroke-opacity="0.32" fill="currentColor" fill-opacity="0.05"/>
+                <rect x="132" y="142" width="138" height="46" rx="10" stroke-opacity="0.42" fill="currentColor" fill-opacity="0.06"/>
+                <rect class="api-bar" x="150" y="161" width="102" height="8" rx="4" fill="#2496ed" stroke="none"/>
               </g>
             </svg>
           </div>
@@ -1468,12 +1511,12 @@
         <button class="card glass glass-interactive tilt-card reveal" style="--delay:40ms" type="button" data-project="terraform">
           <div class="card-art" aria-hidden="true">
             <svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-              <g stroke="currentColor" stroke-opacity="0.3" stroke-width="1.3">
-                <rect x="100" y="34" width="126" height="58" rx="10" fill="currentColor" fill-opacity="0.05"/>
-                <rect class="anim-breath-1" x="100" y="112" width="58" height="74" rx="10" fill="currentColor" fill-opacity="0.04"/>
-                <rect class="anim-breath-2" x="168" y="112" width="58" height="74" rx="10" fill="currentColor" fill-opacity="0.06"/>
-                <line class="anim-dash" x1="129" y1="92" x2="129" y2="112" stroke-opacity="0.55"/>
-                <line class="anim-dash" x1="197" y1="92" x2="197" y2="112" stroke-opacity="0.55"/>
+              <g stroke="currentColor" stroke-opacity="0.34" stroke-width="1.3">
+                <rect class="bp-draw" x="100" y="34" width="126" height="58" rx="10" fill="currentColor" fill-opacity="0.04"/>
+                <rect class="bp-draw-2" x="100" y="112" width="58" height="74" rx="10" fill="currentColor" fill-opacity="0.04"/>
+                <rect class="bp-draw-2" x="168" y="112" width="58" height="74" rx="10" fill="currentColor" fill-opacity="0.05"/>
+                <line class="bp-draw" x1="129" y1="92" x2="129" y2="112"/>
+                <line class="bp-draw" x1="197" y1="92" x2="197" y2="112"/>
               </g>
             </svg>
           </div>
@@ -1494,14 +1537,15 @@
         <button class="card glass glass-interactive tilt-card reveal" style="--delay:100ms" type="button" data-project="substack">
           <div class="card-art" aria-hidden="true">
             <svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-              <rect x="108" y="26" width="124" height="168" rx="14" stroke="currentColor" stroke-opacity="0.28" fill="currentColor" fill-opacity="0.04" stroke-width="1.3"/>
-              <g stroke="currentColor" stroke-linecap="round">
-                <line x1="130" y1="58" x2="196" y2="58" stroke-opacity="0.45" stroke-width="2.5"/>
-                <line class="anim-scan-1" x1="130" y1="84" x2="210" y2="84" stroke-opacity="0.26" stroke-width="1.6"/>
-                <line x1="130" y1="102" x2="202" y2="102" stroke-opacity="0.22" stroke-width="1.6"/>
-                <line class="anim-scan-2" x1="130" y1="120" x2="212" y2="120" stroke-opacity="0.2" stroke-width="1.6"/>
-                <line x1="130" y1="146" x2="184" y2="146" stroke-opacity="0.32" stroke-width="2"/>
-                <line x1="130" y1="166" x2="204" y2="166" stroke-opacity="0.18" stroke-width="1.6"/>
+              <g class="md-sheet">
+                <rect x="108" y="26" width="124" height="168" rx="14" stroke="currentColor" stroke-opacity="0.28" fill="currentColor" fill-opacity="0.04" stroke-width="1.3"/>
+                <g stroke="currentColor" stroke-linecap="round">
+                  <line x1="130" y1="58" x2="196" y2="58" stroke-opacity="0.48" stroke-width="2.5"/>
+                  <line class="md-grow-1" x1="130" y1="88" x2="210" y2="88" stroke-width="2"/>
+                  <line class="md-grow-2" x1="130" y1="112" x2="202" y2="112" stroke-width="2"/>
+                  <line class="md-grow-3" x1="130" y1="136" x2="212" y2="136" stroke-width="2"/>
+                  <line x1="130" y1="164" x2="184" y2="164" stroke-opacity="0.24" stroke-width="2"/>
+                </g>
               </g>
             </svg>
           </div>
@@ -1522,20 +1566,16 @@
         <button class="card glass glass-interactive tilt-card reveal" style="--delay:140ms" type="button" data-project="cicd-loan">
           <div class="card-art" aria-hidden="true">
             <svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <path id="ciBranch" d="M126 74 C162 74, 184 96, 184 128 C184 156, 162 174, 126 174"/>
-              </defs>
-              <g stroke="currentColor" stroke-opacity="0.34" stroke-width="1.8" stroke-linecap="round">
-                <path d="M126 32 V188"/>
-                <use href="#ciBranch" stroke-opacity="0.26"/>
-                <circle cx="126" cy="54" r="7" fill="var(--bg)"/>
-                <circle cx="126" cy="116" r="7" fill="var(--bg)"/>
-                <circle cx="184" cy="128" r="7" fill="var(--bg)"/>
-                <circle class="anim-pulse" cx="126" cy="174" r="7" fill="currentColor" fill-opacity="0.35"/>
+              <!-- 3-stage pipeline gates lighting sequentially: build -> test -> deploy -->
+              <g stroke="currentColor" stroke-width="1.4">
+                <line x1="104" y1="112" x2="242" y2="112" stroke-opacity="0.2"/>
+                <rect class="gate-1" x="88" y="88" width="42" height="48" rx="10" fill="#d97706"/>
+                <rect class="gate-2" x="150" y="88" width="42" height="48" rx="10" fill="#d97706"/>
+                <rect class="gate-3" x="212" y="88" width="42" height="48" rx="10" fill="#16a34a"/>
+                <path d="M101 112 l5 5 10 -10" stroke-opacity="0.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M163 112 l5 5 10 -10" stroke-opacity="0.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M225 112 l5 5 10 -10" stroke-opacity="0.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
               </g>
-              <circle r="3.6" fill="#d97706" fill-opacity="0.85">
-                <animateMotion dur="5s" repeatCount="indefinite"><mpath href="#ciBranch"/></animateMotion>
-              </circle>
             </svg>
           </div>
           <div class="card-content">
