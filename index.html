@@ -17,13 +17,14 @@
       --bg-orb-3: rgba(203, 230, 222, 0.72);
       --cursor-glow: rgba(120, 170, 235, 0.22);
 
-      --glass-intensity: 0.65;
-      --glass-blur: 28px;
-      --glass-sat: 168%;
-      --glass-alpha: 0.54;
-      --glass-nav-alpha: 0.68;
-      --glass-strong-alpha: 0.80;
-      --glass-border-alpha: 0.86;
+      /* Clear, see-through optical liquid glass defaults (not milky frosted) */
+      --glass-intensity: 0.32;
+      --glass-blur: 9px;
+      --glass-sat: 145%;
+      --glass-alpha: 0.14;
+      --glass-nav-alpha: 0.22;
+      --glass-strong-alpha: 0.56;
+      --glass-border-alpha: 0.76;
       --glass-highlight-alpha: 0.96;
 
       --glass: rgba(255, 255, 255, var(--glass-alpha));
@@ -32,13 +33,15 @@
       --glass-border: rgba(255, 255, 255, var(--glass-border-alpha));
       --glass-edge: rgba(15, 23, 42, 0.085);
       --glass-highlight: rgba(255, 255, 255, var(--glass-highlight-alpha));
-      --glass-rim-bottom: rgba(15, 23, 42, 0.06);
-      --sheen: rgba(255, 255, 255, 0.62);
-      --art-ink: rgba(15, 23, 42, 0.72);
+      --glass-rim-bottom: rgba(15, 23, 42, 0.08);
+      --glass-caustic: rgba(135, 195, 255, 0.22);
+      --glass-pill-active: rgba(255, 255, 255, 0.52);
+      --sheen: rgba(255, 255, 255, 0.72);
+      --art-ink: rgba(15, 23, 42, 0.74);
 
-      --ink: #111318;
-      --ink-muted: #4d5462;
-      --ink-subtle: #646e82;
+      --ink: #0f1217;
+      --ink-muted: #3c4352;
+      --ink-subtle: #556075;
       --accent: #0071e3;
       --status: #1f8a5b;
 
@@ -72,18 +75,20 @@
       --cursor-glow: rgba(120, 175, 245, 0.14);
 
       --glass: rgba(24, 28, 36, var(--glass-alpha));
-      --glass-strong: rgba(26, 31, 40, var(--glass-strong-alpha));
-      --glass-nav: rgba(20, 24, 31, var(--glass-nav-alpha));
-      --glass-border: rgba(255, 255, 255, calc(var(--glass-border-alpha) * 0.24));
-      --glass-edge: rgba(255, 255, 255, 0.08);
-      --glass-highlight: rgba(255, 255, 255, calc(var(--glass-highlight-alpha) * 0.26));
-      --glass-rim-bottom: rgba(255, 255, 255, 0.04);
-      --sheen: rgba(255, 255, 255, 0.11);
-      --art-ink: rgba(241, 245, 249, 0.78);
+      --glass-strong: rgba(20, 24, 32, var(--glass-strong-alpha));
+      --glass-nav: rgba(18, 22, 30, var(--glass-nav-alpha));
+      --glass-border: rgba(255, 255, 255, calc(var(--glass-border-alpha) * 0.28));
+      --glass-edge: rgba(255, 255, 255, 0.09);
+      --glass-highlight: rgba(255, 255, 255, calc(var(--glass-highlight-alpha) * 0.34));
+      --glass-rim-bottom: rgba(255, 255, 255, 0.06);
+      --glass-caustic: rgba(120, 185, 255, 0.14);
+      --glass-pill-active: rgba(255, 255, 255, 0.15);
+      --sheen: rgba(255, 255, 255, 0.16);
+      --art-ink: rgba(241, 245, 249, 0.80);
 
-      --ink: #f3f5f8;
-      --ink-muted: #a6b0bf;
-      --ink-subtle: #8591a4;
+      --ink: #f6f8fb;
+      --ink-muted: #b7c0ce;
+      --ink-subtle: #8e9aaf;
       --accent: #52a8ff;
       --status: #3cc586;
 
@@ -166,56 +171,58 @@
 
     .cursor-glow.active { opacity: 1; }
 
-    /* Subtle architectural grid texture behind glass for real refraction cue */
+    /* Subtle architectural grid texture behind glass so optical refraction is visible */
     .refraction-grid {
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      opacity: 0.24;
+      opacity: 0.36;
       background-image:
         linear-gradient(to right, var(--glass-edge) 1px, transparent 1px),
         linear-gradient(to bottom, var(--glass-edge) 1px, transparent 1px);
-      background-size: 64px 64px;
-      mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 84% 76% at 50% 42%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 84% 76% at 50% 42%, #000 35%, transparent 100%);
     }
 
-    /* ─── Optical Liquid Glass Surface Primitive ─── */
+    /* ─── Clear Refracting Liquid Glass Surface Primitive (lightweight GPU) ─── */
     .glass {
       position: relative;
       background:
-        linear-gradient(
-          135deg,
-          rgba(255, 255, 255, 0.26) 0%,
-          rgba(255, 255, 255, 0.04) 48%,
-          rgba(255, 255, 255, 0.14) 100%
-        ),
+        radial-gradient(120% 80% at 12% 0%, rgba(255, 255, 255, 0.42) 0%, transparent 44%),
+        radial-gradient(90% 70% at 92% 100%, var(--glass-caustic) 0%, transparent 52%),
         var(--glass);
-      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(1.04);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(1.04);
       border: 1px solid var(--glass-border);
       box-shadow:
         var(--shadow-soft),
-        inset 0 1px 0.5px var(--glass-highlight),
-        inset 0 -1px 0 var(--glass-rim-bottom);
+        inset 0 1.5px 1px var(--glass-highlight),
+        inset 1px 0 1px rgba(255, 255, 255, 0.28),
+        inset 0 -1.5px 2px var(--glass-rim-bottom),
+        inset 0 0 22px rgba(255, 255, 255, 0.14);
       transition:
         transform 0.48s var(--spring),
         box-shadow 0.42s var(--ease),
-        background-color 0.25s ease,
-        border-color 0.25s ease;
+        background-color 0.2s ease,
+        border-color 0.2s ease;
       overflow: hidden;
     }
 
     [data-theme="dark"] .glass {
       background:
-        linear-gradient(
-          135deg,
-          rgba(255, 255, 255, 0.08) 0%,
-          rgba(255, 255, 255, 0.01) 46%,
-          rgba(255, 255, 255, 0.045) 100%
-        ),
+        radial-gradient(120% 80% at 10% 0%, rgba(255, 255, 255, 0.14) 0%, transparent 46%),
+        radial-gradient(90% 70% at 92% 100%, var(--glass-caustic) 0%, transparent 54%),
         var(--glass);
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(1.08);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(1.08);
+      box-shadow:
+        var(--shadow-soft),
+        inset 0 1.5px 1px var(--glass-highlight),
+        inset 1px 0 1px rgba(255, 255, 255, 0.12),
+        inset 0 -1.5px 2px var(--glass-rim-bottom),
+        inset 0 0 24px rgba(255, 255, 255, 0.04);
     }
 
     /* Specular light sheen following pointer inside each glass card */
@@ -334,25 +341,54 @@
     }
 
     .nav-links {
+      position: relative;
       display: flex;
       align-items: center;
       gap: 2px;
     }
 
+    /* Sliding liquid-glass active tab indicator */
+    .nav-indicator {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 0;
+      border-radius: var(--radius-pill);
+      background: var(--glass-pill-active);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 2px 10px rgba(15, 23, 42, 0.08),
+        inset 0 1px 0 var(--glass-highlight);
+      pointer-events: none;
+      opacity: 0;
+      transition:
+        transform 0.46s var(--spring),
+        width 0.42s var(--spring),
+        opacity 0.25s ease;
+      will-change: transform, width;
+    }
+
     .nav-links a {
+      position: relative;
+      z-index: 1;
       font-size: var(--text-sm);
       color: var(--ink-muted);
       text-decoration: none;
       padding: 6px 12px;
       border-radius: var(--radius-pill);
-      transition: color 0.2s ease, background-color 0.2s ease, transform 0.25s var(--spring);
+      transition: color 0.22s ease, transform 0.25s var(--spring);
       white-space: nowrap;
     }
 
     .nav-links a:hover {
       color: var(--ink);
-      background: var(--glass-edge);
-      transform: translateY(-1px);
+      transform: translateY(-0.5px);
+    }
+
+    .nav-links a.active {
+      color: var(--ink);
+      font-weight: 500;
     }
 
     .theme-btn {
@@ -964,7 +1000,8 @@
   <div class="nav-wrap">
     <nav class="nav" aria-label="Primary">
       <a class="nav-brand" href="#top">Glory Yusuf</a>
-      <div class="nav-links">
+      <div class="nav-links" id="navLinks">
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
         <a href="#work">Work</a>
         <a href="#practice">Practice</a>
         <a href="#writing">Notes</a>
@@ -1285,8 +1322,8 @@
       </svg>
       Glass
     </label>
-    <input id="glassSlider" type="range" min="0" max="100" value="65" step="1" />
-    <span class="glass-val" id="glassVal">65%</span>
+    <input id="glassSlider" type="range" min="0" max="100" value="32" step="1" />
+    <span class="glass-val" id="glassVal">32%</span>
   </div>
 
   <!-- Project Detail Sheet -->
@@ -1433,27 +1470,64 @@
       setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
     });
 
-    // ─── Liquid glass intensity slider (drives blur, saturation, tint & SVG refraction) ───
+    // ─── Sliding active tab indicator in top menubar ───
+    const navLinksWrap = document.getElementById("navLinks");
+    const navIndicator = document.getElementById("navIndicator");
+    const navLinks = Array.from(navLinksWrap.querySelectorAll('a[href^="#"]'));
+    const sections = navLinks
+      .map((a) => ({ link: a, el: document.querySelector(a.getAttribute("href")) }))
+      .filter((item) => item.el);
+
+    function moveIndicator(link) {
+      if (!link || link.offsetParent === null) {
+        navIndicator.style.opacity = "0";
+        return;
+      }
+      navLinks.forEach((a) => a.classList.toggle("active", a === link));
+      const wrapRect = navLinksWrap.getBoundingClientRect();
+      const linkRect = link.getBoundingClientRect();
+      navIndicator.style.width = `${linkRect.width}px`;
+      navIndicator.style.transform = `translate3d(${linkRect.left - wrapRect.left}px, 0, 0)`;
+      navIndicator.style.opacity = "1";
+    }
+
+    function updateActiveNav() {
+      const marker = window.scrollY + window.innerHeight * 0.34;
+      let current = null;
+      for (const s of sections) {
+        if (s.el.offsetTop <= marker) current = s.link;
+      }
+      moveIndicator(current);
+    }
+
+    navLinks.forEach((a) => {
+      a.addEventListener("click", () => moveIndicator(a));
+    });
+    window.addEventListener("scroll", updateActiveNav, { passive: true });
+    window.addEventListener("resize", updateActiveNav, { passive: true });
+    updateActiveNav();
+
+    // ─── Liquid glass intensity slider (clear optical refraction → heavy frosted) ───
     const glassSlider = document.getElementById("glassSlider");
     const glassVal = document.getElementById("glassVal");
     const refractMap = document.getElementById("refractMap");
     function applyGlass(pct) {
       const t = Math.max(0, Math.min(1, Number(pct) / 100));
       root.style.setProperty("--glass-intensity", t.toFixed(2));
-      root.style.setProperty("--glass-blur", `${Math.round(t * 44)}px`);
-      root.style.setProperty("--glass-sat", `${Math.round(100 + t * 110)}%`);
-      root.style.setProperty("--glass-alpha", (0.14 + t * 0.72).toFixed(2));
-      root.style.setProperty("--glass-nav-alpha", (0.20 + t * 0.68).toFixed(2));
-      root.style.setProperty("--glass-strong-alpha", (0.36 + t * 0.56).toFixed(2));
-      root.style.setProperty("--glass-border-alpha", (0.24 + t * 0.70).toFixed(2));
-      root.style.setProperty("--glass-highlight-alpha", (0.30 + t * 0.68).toFixed(2));
-      if (refractMap) refractMap.setAttribute("scale", String(Math.round(t * 14)));
+      root.style.setProperty("--glass-blur", `${Math.round(2 + t * 34)}px`);
+      root.style.setProperty("--glass-sat", `${Math.round(115 + t * 105)}%`);
+      root.style.setProperty("--glass-alpha", (0.06 + t * 0.54).toFixed(2));
+      root.style.setProperty("--glass-nav-alpha", (0.12 + t * 0.52).toFixed(2));
+      root.style.setProperty("--glass-strong-alpha", (0.44 + t * 0.44).toFixed(2));
+      root.style.setProperty("--glass-border-alpha", (0.42 + t * 0.54).toFixed(2));
+      root.style.setProperty("--glass-highlight-alpha", (0.55 + t * 0.43).toFixed(2));
+      if (refractMap) refractMap.setAttribute("scale", String(Math.round(2 + t * 12)));
       glassSlider.value = String(Math.round(t * 100));
       glassVal.textContent = `${Math.round(t * 100)}%`;
-      localStorage.setItem("gy-glass", String(Math.round(t * 100)));
+      localStorage.setItem("gy-glass-v2", String(Math.round(t * 100)));
     }
-    const savedGlass = localStorage.getItem("gy-glass");
-    applyGlass(savedGlass !== null ? savedGlass : 65);
+    const savedGlass = localStorage.getItem("gy-glass-v2");
+    applyGlass(savedGlass !== null ? savedGlass : 32);
     glassSlider.addEventListener("input", (e) => applyGlass(e.target.value));
 
     // ─── Project detail sheet ───
