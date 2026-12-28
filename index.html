@@ -280,15 +280,79 @@
       filter: url(#liquid-refract);
     }
 
-    /* Optical SVG backdrop refraction (Chromium native; graceful universal fallback elsewhere) */
+    /* Keep SVG refraction ONLY on compact floating chrome (.nav & .glass-control) for silky 60fps scrolling */
     @supports (backdrop-filter: url(#liquid-refract)) {
       .nav,
       .glass-control {
-        backdrop-filter: url(#liquid-refract) blur(calc(var(--glass-blur) * 0.55)) saturate(calc(var(--glass-sat) + 22%)) brightness(1.06);
+        backdrop-filter: url(#liquid-refract) blur(calc(var(--glass-blur) * 0.45)) saturate(calc(var(--glass-sat) + 25%)) brightness(1.06);
       }
-      .glass {
-        backdrop-filter: url(#liquid-refract-soft) blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(1.04);
-      }
+    }
+
+    /* ─── Top scroll progress hairline ─── */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 100%;
+      z-index: 50;
+      pointer-events: none;
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, rgba(59, 130, 246, 0.7), rgba(13, 148, 136, 0.65), rgba(245, 158, 11, 0.6));
+      will-change: transform;
+    }
+
+    /* ─── Living ambient motion + gentle featured card life ─── */
+    .ambient-orb-orbit {
+      transform-origin: 290px 140px;
+      animation: slowSpin 38s linear infinite;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .featured-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: linear-gradient(
+        112deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.18) 46%,
+        rgba(255, 255, 255, 0.04) 52%,
+        transparent 68%
+      );
+      transform: translateX(-120%);
+      animation: glassSweep 9s ease-in-out infinite;
+    }
+
+    [data-theme="dark"] .featured-sheen {
+      background: linear-gradient(
+        112deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.08) 46%,
+        rgba(255, 255, 255, 0.02) 52%,
+        transparent 68%
+      );
+    }
+
+    @keyframes glassSweep {
+      0%, 55% { transform: translateX(-120%); }
+      100% { transform: translateX(130%); }
+    }
+
+    /* Soft GPU-only tilt perspective container */
+    .work-grid, .practice-grid {
+      perspective: 1100px;
+    }
+
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
     }
 
     /* ─── Smooth Scroll Reveal + Gentle Bounce ─── */
@@ -340,7 +404,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .orb { animation: none; }
+      .orb, .ambient-orb-orbit, .featured-sheen { animation: none; }
       html { scroll-behavior: auto; }
       .reveal { opacity: 1; transform: none; transition: none; }
       .cursor-glow { display: none; }
@@ -1070,16 +1134,12 @@
       <filter id="liquid-refract" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
         <feTurbulence type="fractalNoise" baseFrequency="0.011 0.016" numOctaves="2" seed="7" result="noise"/>
         <feGaussianBlur in="noise" stdDeviation="2.2" result="smoothNoise"/>
-        <feDisplacementMap id="refractMap" in="SourceGraphic" in2="smoothNoise" scale="22" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
-      <filter id="liquid-refract-soft" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="1" seed="11" result="noise"/>
-        <feGaussianBlur in="noise" stdDeviation="3.2" result="smoothNoise"/>
-        <feDisplacementMap id="refractMapSoft" in="SourceGraphic" in2="smoothNoise" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+        <feDisplacementMap id="refractMap" in="SourceGraphic" in2="smoothNoise" scale="20" xChannelSelector="R" yChannelSelector="G"/>
       </filter>
     </defs>
   </svg>
 
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <!-- Ambient Daylight Orbs + Grid + Mouse Glow -->
   <div class="ambient" aria-hidden="true">
     <div class="orb orb-1"></div>
@@ -1138,11 +1198,15 @@
 
       <div class="work-grid">
         <!-- Featured: StroopGate (orbit-pay) -->
-        <button class="card featured glass glass-interactive reveal" type="button" data-project="orbit-pay">
+        <button class="card featured glass glass-interactive tilt-card reveal" type="button" data-project="orbit-pay">
+          <div class="featured-sheen" aria-hidden="true"></div>
           <div class="card-art" aria-hidden="true">
             <svg viewBox="0 0 420 280" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
               <circle cx="290" cy="140" r="118" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.2"/>
-              <circle cx="290" cy="140" r="84" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="4 6"/>
+              <g class="ambient-orb-orbit">
+                <circle cx="290" cy="140" r="84" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.3" stroke-dasharray="5 8"/>
+                <circle cx="374" cy="140" r="4.5" fill="currentColor" fill-opacity="0.5"/>
+              </g>
               <circle cx="290" cy="140" r="48" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.5"/>
               <rect x="252" y="106" width="76" height="68" rx="14" stroke="currentColor" stroke-opacity="0.45" fill="currentColor" fill-opacity="0.06" stroke-width="1.4"/>
               <line x1="268" y1="128" x2="312" y2="128" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.4"/>
@@ -1172,7 +1236,7 @@
         </button>
 
         <!-- MLOps -->
-        <button class="card glass glass-interactive reveal" style="--delay:60ms" type="button" data-project="mlops">
+        <button class="card glass glass-interactive tilt-card reveal" style="--delay:60ms" type="button" data-project="mlops">
           <div class="card-art" aria-hidden="true">
             <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
               <path d="M20 170 C90 170, 100 70, 170 70 C240 70, 250 140, 320 95" stroke="currentColor" stroke-opacity="0.38" stroke-width="2"/>
@@ -1197,7 +1261,7 @@
         </button>
 
         <!-- FastAPI Docker -->
-        <button class="card glass glass-interactive reveal" style="--delay:120ms" type="button" data-project="fastapi-docker">
+        <button class="card glass glass-interactive tilt-card reveal" style="--delay:120ms" type="button" data-project="fastapi-docker">
           <div class="card-art" aria-hidden="true">
             <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
               <g stroke="currentColor" stroke-width="1.3">
@@ -1224,7 +1288,7 @@
         </button>
 
         <!-- Terraform -->
-        <button class="card compact glass glass-interactive reveal" style="--delay:40ms" type="button" data-project="terraform">
+        <button class="card compact glass glass-interactive tilt-card reveal" style="--delay:40ms" type="button" data-project="terraform">
           <div class="card-art" aria-hidden="true">
             <svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
               <g stroke="currentColor" stroke-opacity="0.3" stroke-width="1.3">
@@ -1250,7 +1314,7 @@
         </button>
 
         <!-- Substack2Markdown -->
-        <button class="card compact glass glass-interactive reveal" style="--delay:100ms" type="button" data-project="substack">
+        <button class="card compact glass glass-interactive tilt-card reveal" style="--delay:100ms" type="button" data-project="substack">
           <div class="card-art" aria-hidden="true">
             <svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
               <rect x="108" y="26" width="124" height="168" rx="14" stroke="currentColor" stroke-opacity="0.28" fill="currentColor" fill-opacity="0.04" stroke-width="1.3"/>
@@ -1278,7 +1342,7 @@
         </button>
 
         <!-- CI/CD -->
-        <button class="card compact glass glass-interactive reveal" style="--delay:160ms" type="button" data-project="cicd-loan">
+        <button class="card compact glass glass-interactive tilt-card reveal" style="--delay:160ms" type="button" data-project="cicd-loan">
           <div class="card-art" aria-hidden="true">
             <svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
               <g stroke="currentColor" stroke-opacity="0.34" stroke-width="1.8" stroke-linecap="round">
@@ -1583,14 +1647,50 @@
     }
     requestAnimationFrame(animateGlow);
 
-    // ─── Specular card sheen following pointer ───
+    // ─── Specular card sheen + subtle 3D glass tilt on hover (GPU-only) ───
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.querySelectorAll(".glass-interactive").forEach((el) => {
       el.addEventListener("pointermove", (e) => {
         const rect = el.getBoundingClientRect();
-        el.style.setProperty("--mx", `${((e.clientX - rect.left) / rect.width) * 100}%`);
-        el.style.setProperty("--my", `${((e.clientY - rect.top) / rect.height) * 100}%`);
+        const nx = (e.clientX - rect.left) / rect.width;
+        const ny = (e.clientY - rect.top) / rect.height;
+        el.style.setProperty("--mx", `${nx * 100}%`);
+        el.style.setProperty("--my", `${ny * 100}%`);
+        if (!prefersReduced && el.classList.contains("tilt-card")) {
+          const rx = (0.5 - ny) * 4.2;
+          const ry = (nx - 0.5) * 4.6;
+          el.style.transform = `perspective(1000px) translateY(-5px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(1.01)`;
+        }
       }, { passive: true });
+      el.addEventListener("pointerleave", () => {
+        if (el.classList.contains("tilt-card")) el.style.transform = "";
+      });
     });
+
+    // ─── 60fps scroll-linked parallax + top progress hairline (single rAF tick) ───
+    const scrollProgress = document.getElementById("scrollProgress");
+    const orbs = Array.from(document.querySelectorAll(".orb"));
+    const gridBg = document.querySelector(".refraction-grid");
+    let scrollTicking = false;
+    function onScrollFrame() {
+      scrollTicking = false;
+      const y = window.scrollY;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      if (scrollProgress) scrollProgress.style.transform = `scaleX(${Math.min(1, Math.max(0, y / maxScroll)).toFixed(4)})`;
+      if (!prefersReduced) {
+        if (gridBg) gridBg.style.transform = `translate3d(0, ${(y * -0.06).toFixed(1)}px, 0)`;
+        if (orbs[0]) orbs[0].style.transform = `translate3d(${(y * 0.03).toFixed(1)}px, ${(y * -0.08).toFixed(1)}px, 0)`;
+        if (orbs[1]) orbs[1].style.transform = `translate3d(${(y * -0.025).toFixed(1)}px, ${(y * 0.05).toFixed(1)}px, 0)`;
+        if (orbs[2]) orbs[2].style.transform = `translate3d(${(y * 0.02).toFixed(1)}px, ${(y * -0.04).toFixed(1)}px, 0)`;
+      }
+    }
+    window.addEventListener("scroll", () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(onScrollFrame);
+      }
+    }, { passive: true });
+    onScrollFrame();
 
     // ─── Scroll reveal with gentle bounce ───
     const observer = new IntersectionObserver((entries) => {
@@ -1667,7 +1767,6 @@
     const glassSlider = document.getElementById("glassSlider");
     const glassVal = document.getElementById("glassVal");
     const refractMap = document.getElementById("refractMap");
-    const refractMapSoft = document.getElementById("refractMapSoft");
     function applyGlass(pct) {
       const t = Math.max(0, Math.min(1, Number(pct) / 100));
       root.style.setProperty("--glass-intensity", t.toFixed(2));
@@ -1679,7 +1778,6 @@
       root.style.setProperty("--glass-border-alpha", (0.48 + t * 0.48).toFixed(2));
       root.style.setProperty("--glass-highlight-alpha", (0.60 + t * 0.38).toFixed(2));
       if (refractMap) refractMap.setAttribute("scale", String(Math.round(6 + t * 34)));
-      if (refractMapSoft) refractMapSoft.setAttribute("scale", String(Math.round(2 + t * 18)));
       glassSlider.value = String(Math.round(t * 100));
       glassVal.textContent = `${Math.round(t * 100)}%`;
       localStorage.setItem("gy-glass-v2", String(Math.round(t * 100)));
