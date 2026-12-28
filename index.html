@@ -280,6 +280,17 @@
       filter: url(#liquid-refract);
     }
 
+    /* Optical SVG backdrop refraction (Chromium native; graceful universal fallback elsewhere) */
+    @supports (backdrop-filter: url(#liquid-refract)) {
+      .nav,
+      .glass-control {
+        backdrop-filter: url(#liquid-refract) blur(calc(var(--glass-blur) * 0.55)) saturate(calc(var(--glass-sat) + 22%)) brightness(1.06);
+      }
+      .glass {
+        backdrop-filter: url(#liquid-refract-soft) blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(1.04);
+      }
+    }
+
     /* ─── Smooth Scroll Reveal + Gentle Bounce ─── */
     .reveal {
       opacity: 0;
@@ -1053,13 +1064,18 @@
   </style>
 </head>
 <body>
-  <!-- Optical Liquid Glass SVG Filter (feTurbulence + feDisplacementMap refraction) -->
+  <!-- Optical Liquid Glass SVG Filters (real backdrop-filter refraction per liquidglassdesign.com) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <filter id="liquid-refract" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise"/>
-        <feGaussianBlur in="noise" stdDeviation="2.5" result="smoothNoise"/>
-        <feDisplacementMap id="refractMap" in="SourceGraphic" in2="smoothNoise" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+      <filter id="liquid-refract" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.011 0.016" numOctaves="2" seed="7" result="noise"/>
+        <feGaussianBlur in="noise" stdDeviation="2.2" result="smoothNoise"/>
+        <feDisplacementMap id="refractMap" in="SourceGraphic" in2="smoothNoise" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="liquid-refract-soft" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="1" seed="11" result="noise"/>
+        <feGaussianBlur in="noise" stdDeviation="3.2" result="smoothNoise"/>
+        <feDisplacementMap id="refractMapSoft" in="SourceGraphic" in2="smoothNoise" scale="9" xChannelSelector="R" yChannelSelector="G"/>
       </filter>
     </defs>
   </svg>
@@ -1651,17 +1667,19 @@
     const glassSlider = document.getElementById("glassSlider");
     const glassVal = document.getElementById("glassVal");
     const refractMap = document.getElementById("refractMap");
+    const refractMapSoft = document.getElementById("refractMapSoft");
     function applyGlass(pct) {
       const t = Math.max(0, Math.min(1, Number(pct) / 100));
       root.style.setProperty("--glass-intensity", t.toFixed(2));
-      root.style.setProperty("--glass-blur", `${Math.round(2 + t * 34)}px`);
-      root.style.setProperty("--glass-sat", `${Math.round(115 + t * 105)}%`);
-      root.style.setProperty("--glass-alpha", (0.06 + t * 0.54).toFixed(2));
-      root.style.setProperty("--glass-nav-alpha", (0.12 + t * 0.52).toFixed(2));
-      root.style.setProperty("--glass-strong-alpha", (0.44 + t * 0.44).toFixed(2));
-      root.style.setProperty("--glass-border-alpha", (0.42 + t * 0.54).toFixed(2));
-      root.style.setProperty("--glass-highlight-alpha", (0.55 + t * 0.43).toFixed(2));
-      if (refractMap) refractMap.setAttribute("scale", String(Math.round(2 + t * 12)));
+      root.style.setProperty("--glass-blur", `${Math.round(1 + t * 22)}px`);
+      root.style.setProperty("--glass-sat", `${Math.round(125 + t * 95)}%`);
+      root.style.setProperty("--glass-alpha", (0.05 + t * 0.44).toFixed(2));
+      root.style.setProperty("--glass-nav-alpha", (0.10 + t * 0.44).toFixed(2));
+      root.style.setProperty("--glass-strong-alpha", (0.40 + t * 0.44).toFixed(2));
+      root.style.setProperty("--glass-border-alpha", (0.48 + t * 0.48).toFixed(2));
+      root.style.setProperty("--glass-highlight-alpha", (0.60 + t * 0.38).toFixed(2));
+      if (refractMap) refractMap.setAttribute("scale", String(Math.round(6 + t * 34)));
+      if (refractMapSoft) refractMapSoft.setAttribute("scale", String(Math.round(2 + t * 18)));
       glassSlider.value = String(Math.round(t * 100));
       glassVal.textContent = `${Math.round(t * 100)}%`;
       localStorage.setItem("gy-glass-v2", String(Math.round(t * 100)));
