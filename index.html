@@ -16,12 +16,21 @@
       --bg-orb-2: rgba(232, 236, 241, 0.92);
       --bg-orb-3: rgba(214, 232, 226, 0.65);
 
-      --glass: rgba(255, 255, 255, 0.56);
-      --glass-strong: rgba(255, 255, 255, 0.78);
-      --glass-nav: rgba(255, 255, 255, 0.66);
-      --glass-border: rgba(255, 255, 255, 0.84);
+      --glass-intensity: 0.65;
+      --glass-blur: 28px;
+      --glass-sat: 165%;
+      --glass-alpha: 0.56;
+      --glass-nav-alpha: 0.66;
+      --glass-strong-alpha: 0.78;
+      --glass-border-alpha: 0.84;
+      --glass-highlight-alpha: 0.95;
+
+      --glass: rgba(255, 255, 255, var(--glass-alpha));
+      --glass-strong: rgba(255, 255, 255, var(--glass-strong-alpha));
+      --glass-nav: rgba(255, 255, 255, var(--glass-nav-alpha));
+      --glass-border: rgba(255, 255, 255, var(--glass-border-alpha));
       --glass-edge: rgba(15, 23, 42, 0.08);
-      --glass-highlight: rgba(255, 255, 255, 0.95);
+      --glass-highlight: rgba(255, 255, 255, var(--glass-highlight-alpha));
       --sheen: rgba(255, 255, 255, 0.55);
 
       --ink: #111318;
@@ -54,12 +63,12 @@
       --bg-orb-2: rgba(34, 39, 48, 0.72);
       --bg-orb-3: rgba(34, 61, 56, 0.32);
 
-      --glass: rgba(28, 32, 40, 0.56);
-      --glass-strong: rgba(32, 37, 46, 0.82);
-      --glass-nav: rgba(24, 28, 35, 0.72);
-      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass: rgba(28, 32, 40, var(--glass-alpha));
+      --glass-strong: rgba(32, 37, 46, var(--glass-strong-alpha));
+      --glass-nav: rgba(24, 28, 35, var(--glass-nav-alpha));
+      --glass-border: rgba(255, 255, 255, calc(var(--glass-border-alpha) * 0.22));
       --glass-edge: rgba(255, 255, 255, 0.07);
-      --glass-highlight: rgba(255, 255, 255, 0.18);
+      --glass-highlight: rgba(255, 255, 255, calc(var(--glass-highlight-alpha) * 0.24));
       --sheen: rgba(255, 255, 255, 0.07);
 
       --ink: #f3f4f6;
@@ -156,11 +165,11 @@
     .glass {
       position: relative;
       background: var(--glass);
-      backdrop-filter: blur(28px) saturate(165%);
-      -webkit-backdrop-filter: blur(28px) saturate(165%);
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
       border: 1px solid var(--glass-border);
       box-shadow: var(--shadow-soft), inset 0 1px 0 var(--glass-highlight);
-      transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), background-color 0.35s var(--ease), border-color 0.35s var(--ease);
+      transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .glass::before {
@@ -204,8 +213,8 @@
       padding: 6px 8px 6px 18px;
       border-radius: var(--radius-pill);
       background: var(--glass-nav);
-      backdrop-filter: blur(30px) saturate(180%);
-      -webkit-backdrop-filter: blur(30px) saturate(180%);
+      backdrop-filter: blur(calc(var(--glass-blur) + 2px)) saturate(calc(var(--glass-sat) + 15%));
+      -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 2px)) saturate(calc(var(--glass-sat) + 15%));
       border: 1px solid var(--glass-border);
       box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08), inset 0 1px 0 var(--glass-highlight);
     }
@@ -747,10 +756,89 @@
       }
     }
 
+    /* ─── Liquid Glass Intensity Control (Apple Control Center feel) ─── */
+    .glass-control {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-nav);
+      backdrop-filter: blur(calc(var(--glass-blur) + 4px)) saturate(calc(var(--glass-sat) + 15%));
+      -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 4px)) saturate(calc(var(--glass-sat) + 15%));
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1), inset 0 1px 0 var(--glass-highlight);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .glass-control label {
+      font-weight: 500;
+      color: var(--ink);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .glass-control input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 92px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--glass-edge);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .glass-control input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2px solid var(--bg);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      transition: transform 0.18s var(--ease);
+    }
+
+    .glass-control input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.14);
+    }
+
+    .glass-control input[type="range"]::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2px solid var(--bg);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    .glass-val {
+      min-width: 30px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-subtle);
+    }
+
     @media (max-width: 520px) {
       .nav-brand { margin-right: 6px; }
       .nav-links a[href="#writing"] { display: none; }
       .hero { padding-top: 118px; min-height: 70vh; }
+      .glass-control {
+        right: 12px;
+        bottom: 12px;
+        padding: 8px 12px;
+        gap: 8px;
+      }
+      .glass-control input[type="range"] { width: 76px; }
     }
   </style>
 </head>
@@ -1018,6 +1106,18 @@
     </footer>
   </main>
 
+  <!-- Floating Liquid Glass Intensity Control -->
+  <div class="glass-control" role="group" aria-label="Liquid glass intensity">
+    <label for="glassSlider">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"/>
+      </svg>
+      Glass
+    </label>
+    <input id="glassSlider" type="range" min="0" max="100" value="65" step="1" />
+    <span class="glass-val" id="glassVal">65%</span>
+  </div>
+
   <!-- Project Detail Sheet -->
   <div class="sheet-backdrop" id="sheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <div class="sheet" id="sheet">
@@ -1171,6 +1271,34 @@
         copyBtn.textContent = "gloryyusuf20@gmail.com";
       }
     });
+
+    // Liquid glass intensity slider (persisted)
+    const glassSlider = document.getElementById("glassSlider");
+    const glassVal = document.getElementById("glassVal");
+    function applyGlass(pct) {
+      const t = Math.max(0, Math.min(1, Number(pct) / 100));
+      const blur = Math.round(t * 44);
+      const sat = Math.round(100 + t * 105);
+      const alpha = (0.14 + t * 0.72).toFixed(2);
+      const navAlpha = (0.20 + t * 0.68).toFixed(2);
+      const strongAlpha = (0.36 + t * 0.56).toFixed(2);
+      const borderAlpha = (0.22 + t * 0.72).toFixed(2);
+      const highlightAlpha = (0.28 + t * 0.70).toFixed(2);
+      root.style.setProperty("--glass-intensity", t.toFixed(2));
+      root.style.setProperty("--glass-blur", `${blur}px`);
+      root.style.setProperty("--glass-sat", `${sat}%`);
+      root.style.setProperty("--glass-alpha", alpha);
+      root.style.setProperty("--glass-nav-alpha", navAlpha);
+      root.style.setProperty("--glass-strong-alpha", strongAlpha);
+      root.style.setProperty("--glass-border-alpha", borderAlpha);
+      root.style.setProperty("--glass-highlight-alpha", highlightAlpha);
+      glassSlider.value = String(Math.round(t * 100));
+      glassVal.textContent = `${Math.round(t * 100)}%`;
+      localStorage.setItem("gy-glass", String(Math.round(t * 100)));
+    }
+    const savedGlass = localStorage.getItem("gy-glass");
+    applyGlass(savedGlass !== null ? savedGlass : 65);
+    glassSlider.addEventListener("input", (e) => applyGlass(e.target.value));
 
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
