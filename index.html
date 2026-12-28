@@ -1345,14 +1345,14 @@
                 <line x1="112" y1="146" x2="108" y2="164" stroke="currentColor" stroke-opacity="0.7" stroke-width="2.2"/>
                 <!-- Subtle corner label -->
                 <text x="208" y="200" text-anchor="middle" fill="currentColor" fill-opacity="0.38" font-family="Inter,sans-serif" font-size="9.5" letter-spacing="0.16em">SPA-FRANCORCHAMPS</text>
-                <!-- Moving racing dot halo + core -->
+                <!-- Moving racing dot halo + core (3s per lap) -->
                 <circle r="8" fill="#16a34a" fill-opacity="0.28">
-                  <animateMotion dur="5.8s" repeatCount="indefinite" rotate="auto">
+                  <animateMotion dur="3s" repeatCount="indefinite" rotate="auto">
                     <mpath href="#spaTrack"/>
                   </animateMotion>
                 </circle>
                 <circle r="3.8" fill="#16a34a">
-                  <animateMotion dur="5.8s" repeatCount="indefinite" rotate="auto">
+                  <animateMotion dur="3s" repeatCount="indefinite" rotate="auto">
                     <mpath href="#spaTrack"/>
                   </animateMotion>
                 </circle>
@@ -2045,27 +2045,36 @@
       }
     });
 
-    // ─── Nigerian GP card: reliable Spa <-> F1 battle transition + instant hover flip ───
+    // ─── Nigerian GP card: 2 laps (6s @ 3s/lap) on Spa → F1 battle (4.5s) → repeat ───
     const ngpArt = document.getElementById("ngpArt");
     const ngpCard = document.querySelector('[data-project="nigerian-gp"]');
     if (ngpArt) {
       let ngpState = "spa";
       let ngpHovering = false;
+      let ngpTimer = null;
       const setNgpScene = (scene) => {
         ngpState = scene;
         ngpArt.setAttribute("data-scene", scene);
       };
-      setInterval(() => {
-        if (!ngpHovering) setNgpScene(ngpState === "spa" ? "battle" : "spa");
-      }, 3800);
+      const scheduleNext = () => {
+        clearTimeout(ngpTimer);
+        const delay = ngpState === "spa" ? 6000 : 4500;
+        ngpTimer = setTimeout(() => {
+          if (!ngpHovering) setNgpScene(ngpState === "spa" ? "battle" : "spa");
+          scheduleNext();
+        }, delay);
+      };
+      scheduleNext();
       if (ngpCard) {
         ngpCard.addEventListener("pointerenter", () => {
           ngpHovering = true;
+          clearTimeout(ngpTimer);
           setNgpScene("battle");
         });
         ngpCard.addEventListener("pointerleave", () => {
           ngpHovering = false;
           setNgpScene("spa");
+          scheduleNext();
         });
       }
     }
