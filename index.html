@@ -9,78 +9,91 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* ─── Design Tokens ─── */
+    /* ─── Design Tokens (Light Daylight Glass default, zero purple/neon) ─── */
     :root {
-      --bg: #eef0f4;
-      --bg-orb-1: rgba(209, 224, 245, 0.85);
-      --bg-orb-2: rgba(232, 236, 241, 0.92);
-      --bg-orb-3: rgba(214, 232, 226, 0.65);
+      --bg: #eef1f5;
+      --bg-orb-1: rgba(196, 218, 246, 0.9);
+      --bg-orb-2: rgba(232, 237, 244, 0.92);
+      --bg-orb-3: rgba(203, 230, 222, 0.72);
+      --cursor-glow: rgba(120, 170, 235, 0.22);
 
       --glass-intensity: 0.65;
       --glass-blur: 28px;
-      --glass-sat: 165%;
-      --glass-alpha: 0.56;
-      --glass-nav-alpha: 0.66;
-      --glass-strong-alpha: 0.78;
-      --glass-border-alpha: 0.84;
-      --glass-highlight-alpha: 0.95;
+      --glass-sat: 168%;
+      --glass-alpha: 0.54;
+      --glass-nav-alpha: 0.68;
+      --glass-strong-alpha: 0.80;
+      --glass-border-alpha: 0.86;
+      --glass-highlight-alpha: 0.96;
 
       --glass: rgba(255, 255, 255, var(--glass-alpha));
       --glass-strong: rgba(255, 255, 255, var(--glass-strong-alpha));
       --glass-nav: rgba(255, 255, 255, var(--glass-nav-alpha));
       --glass-border: rgba(255, 255, 255, var(--glass-border-alpha));
-      --glass-edge: rgba(15, 23, 42, 0.08);
+      --glass-edge: rgba(15, 23, 42, 0.085);
       --glass-highlight: rgba(255, 255, 255, var(--glass-highlight-alpha));
-      --sheen: rgba(255, 255, 255, 0.55);
+      --glass-rim-bottom: rgba(15, 23, 42, 0.06);
+      --sheen: rgba(255, 255, 255, 0.62);
+      --art-ink: rgba(15, 23, 42, 0.72);
 
       --ink: #111318;
-      --ink-muted: #525866;
-      --ink-subtle: #667085;
+      --ink-muted: #4d5462;
+      --ink-subtle: #646e82;
       --accent: #0071e3;
-      --accent-soft: rgba(0, 113, 227, 0.1);
       --status: #1f8a5b;
 
-      --shadow-soft: 0 10px 32px rgba(15, 23, 42, 0.055), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-hover: 0 18px 46px rgba(15, 23, 42, 0.095), 0 2px 6px rgba(15, 23, 42, 0.05);
-      --shadow-sheet: 0 30px 90px rgba(15, 23, 42, 0.18);
+      --shadow-soft:
+        0 10px 30px rgba(15, 23, 42, 0.055),
+        0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-hover:
+        0 22px 54px rgba(15, 23, 42, 0.11),
+        0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-sheet: 0 32px 96px rgba(15, 23, 42, 0.2);
 
       --radius-lg: 26px;
       --radius-md: 20px;
       --radius-pill: 999px;
 
-      /* 3-size body discipline */
       --text-heading: clamp(1.375rem, 2.2vw, 1.75rem);
       --text-body: 0.98rem;
       --text-sm: 0.84rem;
 
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --max: 1040px;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --max: 1060px;
     }
 
+    /* ─── Calm Obsidian Dark Mode (real glass rim light, zero neon) ─── */
     [data-theme="dark"] {
-      --bg: #0f1115;
-      --bg-orb-1: rgba(45, 62, 86, 0.42);
-      --bg-orb-2: rgba(34, 39, 48, 0.72);
-      --bg-orb-3: rgba(34, 61, 56, 0.32);
+      --bg: #0c0e12;
+      --bg-orb-1: rgba(54, 82, 120, 0.42);
+      --bg-orb-2: rgba(32, 38, 48, 0.78);
+      --bg-orb-3: rgba(30, 68, 62, 0.34);
+      --cursor-glow: rgba(120, 175, 245, 0.14);
 
-      --glass: rgba(28, 32, 40, var(--glass-alpha));
-      --glass-strong: rgba(32, 37, 46, var(--glass-strong-alpha));
-      --glass-nav: rgba(24, 28, 35, var(--glass-nav-alpha));
-      --glass-border: rgba(255, 255, 255, calc(var(--glass-border-alpha) * 0.22));
-      --glass-edge: rgba(255, 255, 255, 0.07);
-      --glass-highlight: rgba(255, 255, 255, calc(var(--glass-highlight-alpha) * 0.24));
-      --sheen: rgba(255, 255, 255, 0.07);
+      --glass: rgba(24, 28, 36, var(--glass-alpha));
+      --glass-strong: rgba(26, 31, 40, var(--glass-strong-alpha));
+      --glass-nav: rgba(20, 24, 31, var(--glass-nav-alpha));
+      --glass-border: rgba(255, 255, 255, calc(var(--glass-border-alpha) * 0.24));
+      --glass-edge: rgba(255, 255, 255, 0.08);
+      --glass-highlight: rgba(255, 255, 255, calc(var(--glass-highlight-alpha) * 0.26));
+      --glass-rim-bottom: rgba(255, 255, 255, 0.04);
+      --sheen: rgba(255, 255, 255, 0.11);
+      --art-ink: rgba(241, 245, 249, 0.78);
 
-      --ink: #f3f4f6;
-      --ink-muted: #a4acb9;
-      --ink-subtle: #8b94a5;
-      --accent: #4aa3ff;
-      --accent-soft: rgba(74, 163, 255, 0.14);
+      --ink: #f3f5f8;
+      --ink-muted: #a6b0bf;
+      --ink-subtle: #8591a4;
+      --accent: #52a8ff;
       --status: #3cc586;
 
-      --shadow-soft: 0 12px 36px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      --shadow-hover: 0 22px 54px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      --shadow-sheet: 0 32px 96px rgba(0, 0, 0, 0.6);
+      --shadow-soft:
+        0 14px 36px rgba(0, 0, 0, 0.38),
+        0 1px 2px rgba(0, 0, 0, 0.4);
+      --shadow-hover:
+        0 26px 64px rgba(0, 0, 0, 0.56),
+        0 4px 16px rgba(0, 0, 0, 0.4);
+      --shadow-sheet: 0 36px 104px rgba(0, 0, 0, 0.68);
     }
 
     *, *::before, *::after {
@@ -91,6 +104,7 @@
 
     html {
       scroll-behavior: smooth;
+      overscroll-behavior-y: auto;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -106,11 +120,11 @@
       transition: background-color 0.45s var(--ease), color 0.35s var(--ease);
     }
 
-    /* ─── Ambient Daylight Refraction Layer (NO purple/neon) ─── */
+    /* ─── Ambient Daylight Refraction + Soft Cursor Glow ─── */
     .ambient {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: -2;
       pointer-events: none;
       overflow: hidden;
     }
@@ -118,78 +132,167 @@
     .orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(88px);
+      filter: blur(92px);
       will-change: transform;
       animation: drift 24s ease-in-out infinite alternate;
     }
 
-    .orb-1 {
-      width: 58vw;
-      height: 58vw;
-      top: -20vw;
-      left: -12vw;
-      background: var(--bg-orb-1);
-    }
-
-    .orb-2 {
-      width: 52vw;
-      height: 52vw;
-      top: 12vh;
-      right: -16vw;
-      background: var(--bg-orb-2);
-      animation-delay: -9s;
-      animation-duration: 28s;
-    }
-
-    .orb-3 {
-      width: 46vw;
-      height: 46vw;
-      bottom: -18vw;
-      left: 22vw;
-      background: var(--bg-orb-3);
-      animation-delay: -15s;
-      animation-duration: 32s;
-    }
+    .orb-1 { width: 58vw; height: 58vw; top: -20vw; left: -12vw; background: var(--bg-orb-1); }
+    .orb-2 { width: 52vw; height: 52vw; top: 14vh; right: -16vw; background: var(--bg-orb-2); animation-delay: -9s; animation-duration: 28s; }
+    .orb-3 { width: 46vw; height: 46vw; bottom: -18vw; left: 22vw; background: var(--bg-orb-3); animation-delay: -15s; animation-duration: 32s; }
 
     @keyframes drift {
       0% { transform: translate3d(0, 0, 0) scale(1); }
       100% { transform: translate3d(3vw, 2.5vh, 0) scale(1.06); }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .orb { animation: none; }
-      html { scroll-behavior: auto; }
+    /* Global mouse-following soft glow */
+    .cursor-glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: -1;
+      background: radial-gradient(circle, var(--cursor-glow) 0%, transparent 66%);
+      filter: blur(28px);
+      transform: translate3d(-999px, -999px, 0);
+      will-change: transform;
+      opacity: 0;
+      transition: opacity 0.45s var(--ease);
     }
 
-    /* ─── Liquid Glass Surface Primitive ─── */
+    .cursor-glow.active { opacity: 1; }
+
+    /* Subtle architectural grid texture behind glass for real refraction cue */
+    .refraction-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.24;
+      background-image:
+        linear-gradient(to right, var(--glass-edge) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--glass-edge) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
+    }
+
+    /* ─── Optical Liquid Glass Surface Primitive ─── */
     .glass {
       position: relative;
-      background: var(--glass);
+      background:
+        linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.26) 0%,
+          rgba(255, 255, 255, 0.04) 48%,
+          rgba(255, 255, 255, 0.14) 100%
+        ),
+        var(--glass);
       backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
       -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
       border: 1px solid var(--glass-border);
-      box-shadow: var(--shadow-soft), inset 0 1px 0 var(--glass-highlight);
-      transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), background-color 0.2s ease, border-color 0.2s ease;
+      box-shadow:
+        var(--shadow-soft),
+        inset 0 1px 0.5px var(--glass-highlight),
+        inset 0 -1px 0 var(--glass-rim-bottom);
+      transition:
+        transform 0.48s var(--spring),
+        box-shadow 0.42s var(--ease),
+        background-color 0.25s ease,
+        border-color 0.25s ease;
+      overflow: hidden;
     }
 
+    [data-theme="dark"] .glass {
+      background:
+        linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.08) 0%,
+          rgba(255, 255, 255, 0.01) 46%,
+          rgba(255, 255, 255, 0.045) 100%
+        ),
+        var(--glass);
+    }
+
+    /* Specular light sheen following pointer inside each glass card */
     .glass::before {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: inherit;
       pointer-events: none;
-      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), var(--sheen), transparent 62%);
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), var(--sheen), transparent 62%);
       opacity: 0;
+      z-index: 2;
       transition: opacity 0.35s var(--ease);
     }
 
-    .glass-interactive:hover::before {
-      opacity: 1;
+    /* Thin optical rim highlight (subtle liquid-glass refraction edge) */
+    .glass::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      pointer-events: none;
+      background: linear-gradient(
+        135deg,
+        var(--glass-highlight) 0%,
+        transparent 38%,
+        transparent 64%,
+        rgba(255, 255, 255, 0.36) 100%
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.72;
+      z-index: 2;
     }
 
+    .glass-interactive:hover::before { opacity: 1; }
+
     .glass-interactive:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-hover), inset 0 1px 0 var(--glass-highlight);
+      transform: translateY(-5px) scale(1.008);
+      box-shadow:
+        var(--shadow-hover),
+        inset 0 1px 1px var(--glass-highlight),
+        inset 0 -1px 0 var(--glass-rim-bottom);
+    }
+
+    .glass-interactive:active {
+      transform: translateY(-1px) scale(0.992);
+      transition-duration: 0.16s;
+    }
+
+    /* Optical SVG filter class for liquid distortion on floating chrome */
+    .refract-chrome {
+      filter: url(#liquid-refract);
+    }
+
+    /* ─── Smooth Scroll Reveal + Gentle Bounce ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px) scale(0.985);
+      transition:
+        opacity 0.72s var(--ease),
+        transform 0.85s var(--spring);
+      transition-delay: var(--delay, 0ms);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orb { animation: none; }
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .cursor-glow { display: none; }
     }
 
     /* ─── Floating Navigation Pill ─── */
@@ -213,10 +316,11 @@
       padding: 6px 8px 6px 18px;
       border-radius: var(--radius-pill);
       background: var(--glass-nav);
-      backdrop-filter: blur(calc(var(--glass-blur) + 2px)) saturate(calc(var(--glass-sat) + 15%));
-      -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 2px)) saturate(calc(var(--glass-sat) + 15%));
+      backdrop-filter: blur(calc(var(--glass-blur) + 4px)) saturate(calc(var(--glass-sat) + 18%));
+      -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 4px)) saturate(calc(var(--glass-sat) + 18%));
       border: 1px solid var(--glass-border);
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08), inset 0 1px 0 var(--glass-highlight);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.09), inset 0 1px 0 var(--glass-highlight);
+      transition: transform 0.35s var(--spring), background-color 0.25s ease;
     }
 
     .nav-brand {
@@ -241,61 +345,63 @@
       text-decoration: none;
       padding: 6px 12px;
       border-radius: var(--radius-pill);
-      transition: color 0.2s ease, background-color 0.2s ease;
+      transition: color 0.2s ease, background-color 0.2s ease, transform 0.25s var(--spring);
       white-space: nowrap;
     }
 
     .nav-links a:hover {
       color: var(--ink);
       background: var(--glass-edge);
+      transform: translateY(-1px);
     }
 
     .theme-btn {
-      width: 32px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       height: 32px;
-      border-radius: 50%;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
       border: 1px solid var(--glass-edge);
-      background: transparent;
+      background: var(--glass-edge);
       color: var(--ink);
-      display: grid;
-      place-items: center;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
       cursor: pointer;
       margin-left: 6px;
-      transition: background-color 0.2s ease, transform 0.25s var(--ease);
+      transition: transform 0.28s var(--spring), background-color 0.2s ease;
+      white-space: nowrap;
     }
 
-    .theme-btn:hover {
-      background: var(--glass-edge);
-      transform: scale(1.06);
-    }
+    .theme-btn:hover { transform: scale(1.04); }
+    .theme-btn:active { transform: scale(0.95); }
 
-    /* ─── Layout Container ─── */
+    /* ─── Layout ─── */
     main {
       max-width: var(--max);
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    section {
-      padding: 64px 0;
-    }
+    section { padding: 68px 0; }
 
-    /* ─── Hero (Centered, calm, Apple-like restraint) ─── */
+    /* ─── Hero ─── */
     .hero {
-      min-height: 78vh;
+      min-height: 82vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 132px 0 72px;
+      padding: 136px 0 72px;
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 7px 14px;
+      padding: 7px 15px;
       border-radius: var(--radius-pill);
       font-size: var(--text-sm);
       color: var(--ink-muted);
@@ -307,25 +413,25 @@
       height: 7px;
       border-radius: 50%;
       background: var(--status);
-      box-shadow: 0 0 0 4px rgba(31, 138, 91, 0.16);
+      box-shadow: 0 0 0 4px rgba(31, 138, 91, 0.18);
     }
 
     .hero h1 {
-      font-size: clamp(2.85rem, 6.8vw, 5.4rem);
+      font-size: clamp(2.9rem, 7vw, 5.6rem);
       font-weight: 600;
       letter-spacing: -0.045em;
-      line-height: 0.98;
+      line-height: 0.97;
       max-width: 15ch;
       color: var(--ink);
       margin-bottom: 24px;
     }
 
     .hero p {
-      font-size: clamp(1.02rem, 1.5vw, 1.15rem);
+      font-size: clamp(1.02rem, 1.5vw, 1.16rem);
       color: var(--ink-muted);
       max-width: 52ch;
-      line-height: 1.6;
-      margin-bottom: 34px;
+      line-height: 1.62;
+      margin-bottom: 36px;
     }
 
     .hero-actions {
@@ -340,38 +446,32 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 12px 22px;
+      padding: 12px 24px;
       border-radius: var(--radius-pill);
       font-size: var(--text-sm);
       font-weight: 500;
       text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: transform 0.28s var(--ease), opacity 0.2s ease, background-color 0.2s ease, box-shadow 0.28s var(--ease);
+      font-family: inherit;
+      transition: transform 0.34s var(--spring), opacity 0.2s ease, background-color 0.2s ease, box-shadow 0.3s var(--ease);
     }
+
+    .btn:hover { transform: translateY(-2px) scale(1.02); }
+    .btn:active { transform: translateY(0) scale(0.97); }
 
     .btn-primary {
       background: var(--ink);
       color: var(--bg);
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      opacity: 0.9;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.16);
     }
 
     .btn-ghost {
       color: var(--ink);
       background: var(--glass);
       border-color: var(--glass-border);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-    }
-
-    .btn-ghost:hover {
-      transform: translateY(-1px);
-      background: var(--glass-strong);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
     }
 
     /* ─── Section Header ─── */
@@ -394,7 +494,7 @@
       color: var(--ink-subtle);
     }
 
-    /* ─── Selected Work Grid (Bento-inspired, zero carousels) ─── */
+    /* ─── Selected Work Bento Grid w/ Blended Half-Visual Art ─── */
     .work-grid {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
@@ -404,6 +504,7 @@
     .card {
       border-radius: var(--radius-lg);
       padding: 28px;
+      min-height: 220px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -418,15 +519,65 @@
 
     .card.featured {
       grid-column: span 12;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      align-items: center;
-      gap: 32px;
-      padding: 36px;
+      min-height: 280px;
+      padding: 40px;
     }
 
     .card.compact {
       grid-column: span 4;
+      min-height: 210px;
+    }
+
+    /* Half-card visual/pattern layer softly blending back into the frosted glass */
+    .card-art {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 58%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.34;
+      overflow: hidden;
+      mask-image: linear-gradient(to left, #000 18%, rgba(0, 0, 0, 0.45) 56%, transparent 98%);
+      -webkit-mask-image: linear-gradient(to left, #000 18%, rgba(0, 0, 0, 0.45) 56%, transparent 98%);
+      transition: transform 0.65s var(--ease), opacity 0.45s var(--ease);
+    }
+
+    .card.featured .card-art {
+      width: 52%;
+      opacity: 0.46;
+      mask-image: linear-gradient(to left, #000 32%, rgba(0, 0, 0, 0.55) 68%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to left, #000 32%, rgba(0, 0, 0, 0.55) 68%, transparent 100%);
+    }
+
+    .card.compact .card-art {
+      width: 68%;
+      opacity: 0.28;
+    }
+
+    .card-art img,
+    .card-art svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      color: var(--art-ink);
+    }
+
+    .glass-interactive:hover .card-art {
+      opacity: 0.56;
+      transform: scale(1.045) translateX(-4px);
+    }
+
+    .card-content {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      gap: 18px;
     }
 
     .card-meta {
@@ -440,20 +591,23 @@
       font-size: var(--text-heading);
       font-weight: 600;
       letter-spacing: -0.025em;
-      line-height: 1.2;
+      line-height: 1.18;
       margin-bottom: 10px;
+      max-width: 18ch;
     }
 
-    .card.compact h3,
     .card:not(.featured) h3 {
-      font-size: 1.18rem;
+      font-size: 1.2rem;
+      max-width: 22ch;
     }
 
     .card p {
       color: var(--ink-muted);
-      max-width: 48ch;
+      max-width: 44ch;
       font-size: var(--text-body);
     }
+
+    .card.featured p { max-width: 46ch; }
 
     .card-foot {
       display: flex;
@@ -461,7 +615,8 @@
       justify-content: space-between;
       gap: 12px;
       margin-top: auto;
-      padding-top: 6px;
+      padding-top: 8px;
+      flex-wrap: wrap;
     }
 
     .stack-row {
@@ -484,29 +639,14 @@
       font-weight: 500;
       color: var(--accent);
       white-space: nowrap;
+      transition: transform 0.28s var(--spring);
     }
 
-    /* Architectural SVG visual frame for featured card */
-    .visual-frame {
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.36);
-      border: 1px solid var(--glass-edge);
-      padding: 22px;
-      display: grid;
-      place-items: center;
-      aspect-ratio: 16 / 10;
+    .glass-interactive:hover .arrow-link {
+      transform: translateX(4px);
     }
 
-    [data-theme="dark"] .visual-frame {
-      background: rgba(255, 255, 255, 0.03);
-    }
-
-    .visual-frame svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    /* ─── Practice (Soulful 3-column discipline breakdown) ─── */
+    /* ─── Practice ─── */
     .practice-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -532,12 +672,8 @@
       margin-bottom: 10px;
     }
 
-    .practice-card p {
-      color: var(--ink-muted);
-      font-size: var(--text-body);
-    }
+    .practice-card p { color: var(--ink-muted); }
 
-    /* Personal note band */
     .note-band {
       margin-top: 18px;
       border-radius: var(--radius-lg);
@@ -561,47 +697,32 @@
       line-height: 1.65;
     }
 
-    /* ─── Technical Notes List ─── */
-    .notes-list {
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-    }
+    /* ─── Technical Notes ─── */
+    .notes-list { border-radius: var(--radius-lg); }
 
     .note-row {
+      position: relative;
+      z-index: 3;
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 16px;
       align-items: center;
-      padding: 20px 28px;
+      padding: 22px 28px;
       text-decoration: none;
       color: inherit;
       border-bottom: 1px solid var(--glass-edge);
-      transition: background-color 0.2s ease;
+      transition: background-color 0.2s ease, transform 0.28s var(--spring);
     }
 
-    .note-row:last-child {
-      border-bottom: none;
-    }
+    .note-row:last-child { border-bottom: none; }
+    .note-row:hover { background: var(--glass-edge); }
+    .note-row strong { font-weight: 500; display: block; margin-bottom: 2px; }
+    .note-row small { color: var(--ink-muted); font-size: var(--text-sm); }
 
-    .note-row:hover {
-      background: var(--glass-edge);
-    }
-
-    .note-row strong {
-      font-weight: 500;
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .note-row small {
-      color: var(--ink-muted);
-      font-size: var(--text-sm);
-    }
-
-    /* ─── Contact Footer ─── */
+    /* ─── Contact ─── */
     .contact-panel {
       border-radius: var(--radius-lg);
-      padding: 48px 36px;
+      padding: 52px 36px;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -610,17 +731,14 @@
     }
 
     .contact-panel h2 {
-      font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+      font-size: clamp(1.75rem, 3.3vw, 2.5rem);
       font-weight: 600;
       letter-spacing: -0.035em;
       max-width: 18ch;
       line-height: 1.12;
     }
 
-    .contact-panel p {
-      color: var(--ink-muted);
-      max-width: 46ch;
-    }
+    .contact-panel p { color: var(--ink-muted); max-width: 46ch; }
 
     .contact-links {
       display: flex;
@@ -628,23 +746,25 @@
       flex-wrap: wrap;
       justify-content: center;
       margin-top: 8px;
+      position: relative;
+      z-index: 3;
     }
 
     footer {
-      padding: 36px 0 56px;
+      padding: 36px 0 88px;
       text-align: center;
       color: var(--ink-subtle);
       font-size: var(--text-sm);
     }
 
-    /* ─── Project Detail Liquid-Glass Sheet (Modal) ─── */
+    /* ─── Project Detail Liquid-Glass Sheet ─── */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(15, 23, 42, 0.22);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(15, 23, 42, 0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -654,10 +774,7 @@
       transition: opacity 0.28s var(--ease);
     }
 
-    .sheet-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
 
     .sheet {
       width: 100%;
@@ -665,17 +782,15 @@
       border-radius: 28px;
       padding: 32px;
       background: var(--glass-strong);
-      backdrop-filter: blur(36px) saturate(180%);
-      -webkit-backdrop-filter: blur(36px) saturate(180%);
+      backdrop-filter: blur(calc(var(--glass-blur) + 10px)) saturate(185%);
+      -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 10px)) saturate(185%);
       border: 1px solid var(--glass-border);
       box-shadow: var(--shadow-sheet), inset 0 1px 0 var(--glass-highlight);
-      transform: translateY(18px) scale(0.97);
-      transition: transform 0.34s var(--ease);
+      transform: translateY(24px) scale(0.95);
+      transition: transform 0.44s var(--spring);
     }
 
-    .sheet-backdrop.open .sheet {
-      transform: translateY(0) scale(1);
-    }
+    .sheet-backdrop.open .sheet { transform: translateY(0) scale(1); }
 
     .sheet-top {
       display: flex;
@@ -704,11 +819,10 @@
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      transition: transform 0.25s var(--spring), background-color 0.2s ease;
     }
 
-    .close-btn:hover {
-      background: var(--glass-edge);
-    }
+    .close-btn:hover { background: var(--glass-edge); transform: scale(1.08); }
 
     .sheet-section {
       margin-top: 16px;
@@ -723,10 +837,7 @@
       margin-bottom: 4px;
     }
 
-    .sheet p {
-      color: var(--ink-muted);
-      line-height: 1.6;
-    }
+    .sheet p { color: var(--ink-muted); line-height: 1.6; }
 
     .sheet-actions {
       display: flex;
@@ -735,28 +846,7 @@
       flex-wrap: wrap;
     }
 
-    /* ─── Responsive ─── */
-    @media (max-width: 860px) {
-      .card.featured {
-        grid-template-columns: 1fr;
-        padding: 28px;
-      }
-      .card, .card.compact {
-        grid-column: span 12;
-      }
-      .practice-grid {
-        grid-template-columns: 1fr;
-      }
-      .note-band {
-        grid-template-columns: 1fr;
-        padding: 28px;
-      }
-      .nav-links a {
-        padding: 6px 9px;
-      }
-    }
-
-    /* ─── Liquid Glass Intensity Control (Apple Control Center feel) ─── */
+    /* ─── Liquid Glass Intensity Control Pill ─── */
     .glass-control {
       position: fixed;
       right: 18px;
@@ -771,10 +861,13 @@
       backdrop-filter: blur(calc(var(--glass-blur) + 4px)) saturate(calc(var(--glass-sat) + 15%));
       -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 4px)) saturate(calc(var(--glass-sat) + 15%));
       border: 1px solid var(--glass-border);
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1), inset 0 1px 0 var(--glass-highlight);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12), inset 0 1px 0 var(--glass-highlight);
       font-size: 0.78rem;
       color: var(--ink-muted);
+      transition: transform 0.3s var(--spring);
     }
+
+    .glass-control:hover { transform: translateY(-2px); }
 
     .glass-control label {
       font-weight: 500;
@@ -804,13 +897,11 @@
       border-radius: 50%;
       background: var(--ink);
       border: 2px solid var(--bg);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
-      transition: transform 0.18s var(--ease);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s var(--spring);
     }
 
-    .glass-control input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.14);
-    }
+    .glass-control input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.18); }
 
     .glass-control input[type="range"]::-moz-range-thumb {
       width: 15px;
@@ -818,36 +909,56 @@
       border-radius: 50%;
       background: var(--ink);
       border: 2px solid var(--bg);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
     }
 
     .glass-val {
-      min-width: 30px;
+      min-width: 32px;
       text-align: right;
       font-variant-numeric: tabular-nums;
       color: var(--ink-subtle);
     }
 
-    @media (max-width: 520px) {
+    /* ─── Responsive ─── */
+    @media (max-width: 860px) {
+      .card.featured { padding: 28px; }
+      .card, .card.compact { grid-column: span 12; }
+      .practice-grid { grid-template-columns: 1fr; }
+      .note-band { grid-template-columns: 1fr; padding: 28px; }
+      .nav-links a { padding: 6px 9px; }
+    }
+
+    @media (max-width: 560px) {
       .nav-brand { margin-right: 6px; }
       .nav-links a[href="#writing"] { display: none; }
-      .hero { padding-top: 118px; min-height: 70vh; }
-      .glass-control {
-        right: 12px;
-        bottom: 12px;
-        padding: 8px 12px;
-        gap: 8px;
-      }
+      .hero { padding-top: 118px; min-height: 74vh; }
+      .theme-label { display: none; }
+      .theme-btn { padding: 0 8px; }
+      .glass-control { right: 12px; bottom: 12px; padding: 8px 12px; gap: 8px; }
       .glass-control input[type="range"] { width: 76px; }
     }
   </style>
 </head>
 <body>
+  <!-- Optical Liquid Glass SVG Filter (feTurbulence + feDisplacementMap refraction) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="liquid-refract" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise"/>
+        <feGaussianBlur in="noise" stdDeviation="2.5" result="smoothNoise"/>
+        <feDisplacementMap id="refractMap" in="SourceGraphic" in2="smoothNoise" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Ambient Daylight Orbs + Grid + Mouse Glow -->
   <div class="ambient" aria-hidden="true">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
   </div>
+  <div class="refraction-grid" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
   <!-- Floating Liquid Glass Nav -->
   <div class="nav-wrap">
@@ -859,17 +970,18 @@
         <a href="#writing">Notes</a>
         <a href="#contact">Contact</a>
       </div>
-      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
-        <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle light / dark mode">
+        <svg id="themeIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
         </svg>
+        <span class="theme-label" id="themeLabel">Dark</span>
       </button>
     </nav>
   </div>
 
   <main id="top">
     <!-- Hero -->
-    <section class="hero">
+    <section class="hero reveal">
       <div class="status-pill glass">
         <span class="status-dot" aria-hidden="true"></span>
         Open to remote roles &amp; contract builds
@@ -887,21 +999,40 @@
 
     <!-- Selected Work -->
     <section id="work">
-      <div class="section-head">
+      <div class="section-head reveal">
         <h2>Selected work</h2>
         <span>Click any project to inspect</span>
       </div>
 
       <div class="work-grid">
-        <!-- Featured -->
-        <button class="card featured glass glass-interactive" type="button" data-project="orbit-pay">
-          <div>
-            <div class="card-meta">Featured · 2026</div>
-            <h3>StroopGate (orbit-pay)</h3>
-            <p>
-              HTTP 402 micropayments for autonomous AI agents over Stellar Testnet, paired with a Soroban spending-cap vault and instant kill switch.
-            </p>
-            <div class="card-foot" style="margin-top: 22px;">
+        <!-- Featured: StroopGate (orbit-pay) -->
+        <button class="card featured glass glass-interactive reveal" type="button" data-project="orbit-pay">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 420 280" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+              <circle cx="290" cy="140" r="118" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.2"/>
+              <circle cx="290" cy="140" r="84" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="4 6"/>
+              <circle cx="290" cy="140" r="48" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.5"/>
+              <rect x="252" y="106" width="76" height="68" rx="14" stroke="currentColor" stroke-opacity="0.45" fill="currentColor" fill-opacity="0.06" stroke-width="1.4"/>
+              <line x1="268" y1="128" x2="312" y2="128" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.4"/>
+              <line x1="268" y1="142" x2="300" y2="142" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.4"/>
+              <circle cx="290" cy="158" r="5" fill="currentColor" fill-opacity="0.45"/>
+              <path d="M120 140 H252" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="5 5"/>
+              <path d="M290 22 V106" stroke="currentColor" stroke-opacity="0.18"/>
+              <path d="M290 174 V258" stroke="currentColor" stroke-opacity="0.18"/>
+              <circle cx="195" cy="84" r="6" stroke="currentColor" stroke-opacity="0.38" fill="currentColor" fill-opacity="0.1"/>
+              <circle cx="372" cy="84" r="9" stroke="currentColor" stroke-opacity="0.28"/>
+              <circle cx="356" cy="212" r="5" fill="currentColor" fill-opacity="0.28"/>
+            </svg>
+          </div>
+          <div class="card-content">
+            <div>
+              <div class="card-meta">Featured · 2026</div>
+              <h3>StroopGate (orbit-pay)</h3>
+              <p>
+                HTTP 402 micropayments for autonomous AI agents over Stellar Testnet, paired with a Soroban spending-cap vault and instant kill switch.
+              </p>
+            </div>
+            <div class="card-foot">
               <div class="stack-row">
                 <span class="chip">TypeScript</span>
                 <span class="chip">Rust / Soroban</span>
@@ -910,110 +1041,144 @@
               <span class="arrow-link">Inspect &rarr;</span>
             </div>
           </div>
-          <div class="visual-frame" aria-hidden="true">
-            <svg viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="20" y="34" width="96" height="62" rx="14" stroke="currentColor" stroke-opacity="0.22" fill="currentColor" fill-opacity="0.04"/>
-              <text x="68" y="61" text-anchor="middle" fill="currentColor" fill-opacity="0.72" font-size="11" font-family="Inter, sans-serif" font-weight="500">AI Agent</text>
-              <text x="68" y="77" text-anchor="middle" fill="currentColor" fill-opacity="0.45" font-size="9.5" font-family="Inter, sans-serif">cap checked</text>
+        </button>
 
-              <rect x="134" y="18" width="92" height="184" rx="18" stroke="currentColor" stroke-opacity="0.28" fill="currentColor" fill-opacity="0.06"/>
-              <text x="180" y="54" text-anchor="middle" fill="currentColor" fill-opacity="0.82" font-size="11" font-family="Inter, sans-serif" font-weight="600">Policy Vault</text>
-              <line x1="154" y1="74" x2="206" y2="74" stroke="currentColor" stroke-opacity="0.16"/>
-              <text x="180" y="98" text-anchor="middle" fill="currentColor" fill-opacity="0.52" font-size="9.5" font-family="Inter, sans-serif">max_per_call</text>
-              <text x="180" y="122" text-anchor="middle" fill="currentColor" fill-opacity="0.52" font-size="9.5" font-family="Inter, sans-serif">session_budget</text>
-              <text x="180" y="146" text-anchor="middle" fill="currentColor" fill-opacity="0.52" font-size="9.5" font-family="Inter, sans-serif">replay guard</text>
-              <rect x="150" y="164" width="60" height="22" rx="11" stroke="currentColor" stroke-opacity="0.3" fill="currentColor" fill-opacity="0.08"/>
-              <text x="180" y="178.5" text-anchor="middle" fill="currentColor" fill-opacity="0.72" font-size="8.5" font-family="Inter, sans-serif" font-weight="500">kill switch</text>
-
-              <rect x="244" y="34" width="96" height="62" rx="14" stroke="currentColor" stroke-opacity="0.22" fill="currentColor" fill-opacity="0.04"/>
-              <text x="292" y="61" text-anchor="middle" fill="currentColor" fill-opacity="0.72" font-size="11" font-family="Inter, sans-serif" font-weight="500">Merchant API</text>
-              <text x="292" y="77" text-anchor="middle" fill="currentColor" fill-opacity="0.45" font-size="9.5" font-family="Inter, sans-serif">402 &rarr; 200 OK</text>
-
-              <path d="M116 65 H134" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="3 3"/>
-              <path d="M226 65 H244" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="3 3"/>
-
-              <rect x="20" y="126" width="96" height="58" rx="14" stroke="currentColor" stroke-opacity="0.16" fill="currentColor" fill-opacity="0.025"/>
-              <text x="68" y="152" text-anchor="middle" fill="currentColor" fill-opacity="0.62" font-size="10" font-family="Inter, sans-serif">Stellar Horizon</text>
-              <text x="68" y="167" text-anchor="middle" fill="currentColor" fill-opacity="0.4" font-size="9" font-family="Inter, sans-serif">memo receipt</text>
-              <path d="M116 155 H134" stroke="currentColor" stroke-opacity="0.28"/>
-
-              <rect x="244" y="126" width="96" height="58" rx="14" stroke="currentColor" stroke-opacity="0.16" fill="currentColor" fill-opacity="0.025"/>
-              <text x="292" y="152" text-anchor="middle" fill="currentColor" fill-opacity="0.62" font-size="10" font-family="Inter, sans-serif">Audit Trail</text>
-              <text x="292" y="167" text-anchor="middle" fill="currentColor" fill-opacity="0.4" font-size="9" font-family="Inter, sans-serif">live inspector</text>
-              <path d="M226 155 H244" stroke="currentColor" stroke-opacity="0.28"/>
+        <!-- MLOps -->
+        <button class="card glass glass-interactive reveal" style="--delay:60ms" type="button" data-project="mlops">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+              <path d="M20 170 C90 170, 100 70, 170 70 C240 70, 250 140, 320 95" stroke="currentColor" stroke-opacity="0.38" stroke-width="2"/>
+              <path d="M20 190 C95 190, 120 105, 190 105 C255 105, 270 165, 320 130" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+              <path d="M20 145 C80 135, 130 42, 200 48 C260 54, 280 95, 320 65" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="4 5"/>
+              <circle cx="170" cy="70" r="5" fill="currentColor" fill-opacity="0.5"/>
+              <circle cx="242" cy="116" r="4" fill="currentColor" fill-opacity="0.35"/>
+              <circle cx="190" cy="105" r="4" fill="currentColor" fill-opacity="0.35"/>
             </svg>
           </div>
+          <div class="card-content">
+            <div>
+              <div class="card-meta">Automation · 2025</div>
+              <h3>MLOps Sentiment Pipeline</h3>
+              <p>Structured Python pipeline automating sentiment model preprocessing, evaluation, and repeatable deployment workflows.</p>
+            </div>
+            <div class="card-foot">
+              <div class="stack-row">
+                <span class="chip">Python</span>
+                <span class="chip">MLOps</span>
+              </div>
+              <span class="arrow-link">Inspect &rarr;</span>
+            </div>
+          </div>
         </button>
 
-        <!-- Row 2 -->
-        <button class="card glass glass-interactive" type="button" data-project="mlops">
-          <div>
-            <div class="card-meta">Automation · 2025</div>
-            <h3>MLOps Sentiment Pipeline</h3>
-            <p>
-              Structured Python pipeline automating sentiment model preprocessing, evaluation, and repeatable deployment workflows.
-            </p>
+        <!-- FastAPI Docker -->
+        <button class="card glass glass-interactive reveal" style="--delay:120ms" type="button" data-project="fastapi-docker">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+              <g stroke="currentColor" stroke-width="1.3">
+                <rect x="132" y="34" width="64" height="44" rx="8" stroke-opacity="0.28" fill="currentColor" fill-opacity="0.05"/>
+                <rect x="206" y="34" width="64" height="44" rx="8" stroke-opacity="0.2" fill="currentColor" fill-opacity="0.03"/>
+                <rect x="108" y="88" width="64" height="44" rx="8" stroke-opacity="0.36" fill="currentColor" fill-opacity="0.06"/>
+                <rect x="182" y="88" width="64" height="44" rx="8" stroke-opacity="0.32" fill="currentColor" fill-opacity="0.05"/>
+                <rect x="132" y="142" width="138" height="46" rx="10" stroke-opacity="0.42" fill="currentColor" fill-opacity="0.08"/>
+                <line x1="152" y1="165" x2="250" y2="165" stroke-opacity="0.25" stroke-dasharray="6 5"/>
+              </g>
+            </svg>
           </div>
-          <div class="card-foot">
-            <div class="stack-row">
+          <div class="card-content">
+            <div>
+              <div class="card-meta">Infrastructure · 2025</div>
+              <h3>Dockerized FastAPI ML Service</h3>
+              <p>Containerized inference endpoint designed to package models cleanly for consistent cloud deployments.</p>
+            </div>
+            <div class="card-foot">
+              <div class="stack-row">
+                <span class="chip">FastAPI</span>
+                <span class="chip">Docker</span>
+              </div>
+              <span class="arrow-link">Inspect &rarr;</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Terraform -->
+        <button class="card compact glass glass-interactive reveal" style="--delay:40ms" type="button" data-project="terraform">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+              <g stroke="currentColor" stroke-opacity="0.3" stroke-width="1.3">
+                <rect x="100" y="34" width="126" height="58" rx="10" fill="currentColor" fill-opacity="0.05"/>
+                <rect x="100" y="112" width="58" height="74" rx="10" fill="currentColor" fill-opacity="0.04"/>
+                <rect x="168" y="112" width="58" height="74" rx="10" fill="currentColor" fill-opacity="0.06"/>
+                <line x1="129" y1="92" x2="129" y2="112"/>
+                <line x1="197" y1="92" x2="197" y2="112"/>
+              </g>
+            </svg>
+          </div>
+          <div class="card-content">
+            <div>
+              <div class="card-meta">IaC · Cloud</div>
+              <h3>Terraform 2-Tier Architecture</h3>
+              <p>Repeatable two-tier AWS infrastructure defined entirely as code.</p>
+            </div>
+            <div class="card-foot">
+              <span class="chip">Terraform</span>
+              <span class="arrow-link">Inspect &rarr;</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Substack2Markdown -->
+        <button class="card compact glass glass-interactive reveal" style="--delay:100ms" type="button" data-project="substack">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+              <rect x="108" y="26" width="124" height="168" rx="14" stroke="currentColor" stroke-opacity="0.28" fill="currentColor" fill-opacity="0.04" stroke-width="1.3"/>
+              <g stroke="currentColor" stroke-linecap="round">
+                <line x1="130" y1="58" x2="196" y2="58" stroke-opacity="0.45" stroke-width="2.5"/>
+                <line x1="130" y1="84" x2="210" y2="84" stroke-opacity="0.26" stroke-width="1.6"/>
+                <line x1="130" y1="102" x2="202" y2="102" stroke-opacity="0.22" stroke-width="1.6"/>
+                <line x1="130" y1="120" x2="212" y2="120" stroke-opacity="0.2" stroke-width="1.6"/>
+                <line x1="130" y1="146" x2="184" y2="146" stroke-opacity="0.32" stroke-width="2"/>
+                <line x1="130" y1="166" x2="204" y2="166" stroke-opacity="0.18" stroke-width="1.6"/>
+              </g>
+            </svg>
+          </div>
+          <div class="card-content">
+            <div>
+              <div class="card-meta">Tooling · Python</div>
+              <h3>Substack2Markdown</h3>
+              <p>Exports Substack posts into clean Markdown with a browsable local HTML archive.</p>
+            </div>
+            <div class="card-foot">
               <span class="chip">Python</span>
-              <span class="chip">MLOps</span>
+              <span class="arrow-link">Inspect &rarr;</span>
             </div>
-            <span class="arrow-link">Inspect &rarr;</span>
           </div>
         </button>
 
-        <button class="card glass glass-interactive" type="button" data-project="fastapi-docker">
-          <div>
-            <div class="card-meta">Infrastructure · 2025</div>
-            <h3>Dockerized FastAPI ML Service</h3>
-            <p>
-              Containerized inference endpoint designed to package models cleanly for consistent cloud deployments.
-            </p>
+        <!-- CI/CD -->
+        <button class="card compact glass glass-interactive reveal" style="--delay:160ms" type="button" data-project="cicd-loan">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+              <g stroke="currentColor" stroke-opacity="0.34" stroke-width="1.8" stroke-linecap="round">
+                <path d="M126 32 V188"/>
+                <path d="M126 74 C162 74, 184 96, 184 128 C184 156, 162 174, 126 174" stroke-opacity="0.26"/>
+                <circle cx="126" cy="54" r="7" fill="var(--bg)"/>
+                <circle cx="126" cy="116" r="7" fill="var(--bg)"/>
+                <circle cx="184" cy="128" r="7" fill="var(--bg)"/>
+                <circle cx="126" cy="174" r="7" fill="currentColor" fill-opacity="0.35"/>
+              </g>
+            </svg>
           </div>
-          <div class="card-foot">
-            <div class="stack-row">
-              <span class="chip">FastAPI</span>
-              <span class="chip">Docker</span>
+          <div class="card-content">
+            <div>
+              <div class="card-meta">CI/CD · Docker</div>
+              <h3>Automated ML CI/CD Pipeline</h3>
+              <p>End-to-end build, containerize, and serve pipeline for a loan approval classifier.</p>
             </div>
-            <span class="arrow-link">Inspect &rarr;</span>
-          </div>
-        </button>
-
-        <!-- Row 3 -->
-        <button class="card compact glass glass-interactive" type="button" data-project="terraform">
-          <div>
-            <div class="card-meta">IaC · Cloud</div>
-            <h3>Terraform 2-Tier Architecture</h3>
-            <p>Repeatable two-tier AWS infrastructure defined entirely as code.</p>
-          </div>
-          <div class="card-foot">
-            <span class="chip">Terraform</span>
-            <span class="arrow-link">Inspect &rarr;</span>
-          </div>
-        </button>
-
-        <button class="card compact glass glass-interactive" type="button" data-project="substack">
-          <div>
-            <div class="card-meta">Tooling · Python</div>
-            <h3>Substack2Markdown</h3>
-            <p>Exports Substack posts into clean Markdown with a browsable local HTML archive.</p>
-          </div>
-          <div class="card-foot">
-            <span class="chip">Python</span>
-            <span class="arrow-link">Inspect &rarr;</span>
-          </div>
-        </button>
-
-        <button class="card compact glass glass-interactive" type="button" data-project="cicd-loan">
-          <div>
-            <div class="card-meta">CI/CD · Docker</div>
-            <h3>Automated ML CI/CD Pipeline</h3>
-            <p>End-to-end build, containerize, and serve pipeline for a loan approval classifier.</p>
-          </div>
-          <div class="card-foot">
-            <span class="chip">CI/CD</span>
-            <span class="arrow-link">Inspect &rarr;</span>
+            <div class="card-foot">
+              <span class="chip">CI/CD</span>
+              <span class="arrow-link">Inspect &rarr;</span>
+            </div>
           </div>
         </button>
       </div>
@@ -1021,45 +1186,51 @@
 
     <!-- Practice -->
     <section id="practice">
-      <div class="section-head">
+      <div class="section-head reveal">
         <h2>Practice</h2>
         <span>One-person stack, built around outcomes</span>
       </div>
 
       <div class="practice-grid">
-        <div class="practice-card glass">
-          <div class="practice-num">01</div>
-          <h3>Cloud &amp; DevOps</h3>
-          <p>Docker, Terraform, Ansible, GitHub Actions, AWS, and GCP. Reproducible environments that don’t break on someone else’s machine.</p>
+        <div class="practice-card glass reveal">
+          <div class="card-content">
+            <div class="practice-num">01</div>
+            <h3>Cloud &amp; DevOps</h3>
+            <p>Docker, Terraform, Ansible, GitHub Actions, AWS, and GCP. Reproducible environments that don’t break on someone else’s machine.</p>
+          </div>
         </div>
-        <div class="practice-card glass">
-          <div class="practice-num">02</div>
-          <h3>Automation &amp; Code</h3>
-          <p>Python, TypeScript, FastAPI, Node.js, and API glue. Turning slow manual routines into dependable pipelines and small tools.</p>
+        <div class="practice-card glass reveal" style="--delay:70ms">
+          <div class="card-content">
+            <div class="practice-num">02</div>
+            <h3>Automation &amp; Code</h3>
+            <p>Python, TypeScript, FastAPI, Node.js, and API glue. Turning slow manual routines into dependable pipelines and small tools.</p>
+          </div>
         </div>
-        <div class="practice-card glass">
-          <div class="practice-num">03</div>
-          <h3>Design &amp; Writing</h3>
-          <p>Spatial structure from architecture school, crisp web interfaces, and clear technical writing people actually finish reading.</p>
+        <div class="practice-card glass reveal" style="--delay:140ms">
+          <div class="card-content">
+            <div class="practice-num">03</div>
+            <h3>Design &amp; Writing</h3>
+            <p>Spatial structure from architecture school, crisp web interfaces, and clear technical writing people actually finish reading.</p>
+          </div>
         </div>
       </div>
 
-      <div class="note-band glass">
-        <div class="note-label">Why architecture matters here</div>
-        <p class="note-body">
+      <div class="note-band glass reveal" style="--delay:80ms">
+        <div class="note-label" style="position:relative;z-index:3;">Why architecture matters here</div>
+        <p class="note-body" style="position:relative;z-index:3;">
           Architecture trains you to think in constraints, circulation, structure, and proportion — and to cut anything that doesn’t earn its place. I bring the exact same discipline to servers, scripts, and interfaces.
         </p>
       </div>
     </section>
 
-    <!-- Technical Notes / Direct Repo Breakdowns -->
+    <!-- Technical Notes -->
     <section id="writing">
-      <div class="section-head">
+      <div class="section-head reveal">
         <h2>Technical notes &amp; documentation</h2>
         <span>From GitHub</span>
       </div>
 
-      <div class="notes-list glass">
+      <div class="notes-list glass reveal">
         <a class="note-row" href="https://github.com/TheHydratedPelicanCoder/orbit-pay#readme" target="_blank" rel="noopener">
           <div>
             <strong>Designing spending caps for autonomous AI agents</strong>
@@ -1086,16 +1257,16 @@
 
     <!-- Contact -->
     <section id="contact">
-      <div class="contact-panel glass">
-        <h2>Have a problem worth shipping?</h2>
-        <p>
+      <div class="contact-panel glass reveal">
+        <h2 style="position:relative;z-index:3;">Have a problem worth shipping?</h2>
+        <p style="position:relative;z-index:3;">
           Available for remote DevOps, backend, and automation roles — as well as focused fixed-scope builds and technical writing.
         </p>
         <div class="contact-links">
           <a class="btn btn-primary" href="mailto:gloryyusuf20@gmail.com">Email me</a>
           <a class="btn btn-ghost" href="https://linkedin.com/gloryyusuf" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn btn-ghost" href="https://github.com/TheHydratedPelicanCoder" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn btn-ghost" href="https://twitter.com/YusufGlory4" target="_blank" rel="noopener">X / @YusufGlory4</a>
+          <a class="btn btn-ghost" href="https://twitter.com/YusufGlory4" target="_blank" rel="noopener">Twitter / @YusufGlory4</a>
           <button class="btn btn-ghost" id="copyHandle" type="button">Copy email</button>
         </div>
       </div>
@@ -1196,35 +1367,96 @@
       }
     };
 
-    // Specular sheen tracking on liquid-glass cards
+    const root = document.documentElement;
+
+    // ─── Smooth global cursor-following soft glow (lerped via rAF) ───
+    const cursorGlow = document.getElementById("cursorGlow");
+    let targetX = -999, targetY = -999, curX = -999, curY = -999, glowStarted = false;
+    window.addEventListener("pointermove", (e) => {
+      targetX = e.clientX - 260;
+      targetY = e.clientY - 260;
+      if (!glowStarted) {
+        curX = targetX;
+        curY = targetY;
+        glowStarted = true;
+        cursorGlow.classList.add("active");
+      }
+    }, { passive: true });
+    function animateGlow() {
+      curX += (targetX - curX) * 0.1;
+      curY += (targetY - curY) * 0.1;
+      cursorGlow.style.transform = `translate3d(${curX}px, ${curY}px, 0)`;
+      requestAnimationFrame(animateGlow);
+    }
+    requestAnimationFrame(animateGlow);
+
+    // ─── Specular card sheen following pointer ───
     document.querySelectorAll(".glass-interactive").forEach((el) => {
       el.addEventListener("pointermove", (e) => {
         const rect = el.getBoundingClientRect();
         el.style.setProperty("--mx", `${((e.clientX - rect.left) / rect.width) * 100}%`);
         el.style.setProperty("--my", `${((e.clientY - rect.top) / rect.height) * 100}%`);
-      });
+      }, { passive: true });
     });
 
-    // Theme toggle (light daylight glass default, calm graphite dark option)
-    const root = document.documentElement;
+    // ─── Scroll reveal with gentle bounce ───
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // ─── Dark / Light mode toggle ───
     const themeToggle = document.getElementById("themeToggle");
     const themeIcon = document.getElementById("themeIcon");
-    const savedTheme = localStorage.getItem("gy-theme");
-    if (savedTheme === "dark") setTheme("dark");
-
+    const themeLabel = document.getElementById("themeLabel");
     function setTheme(theme) {
       root.setAttribute("data-theme", theme);
       localStorage.setItem("gy-theme", theme);
-      themeIcon.innerHTML = theme === "dark"
-        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>'
-        : '<path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>';
+      if (theme === "dark") {
+        themeLabel.textContent = "Light";
+        themeIcon.innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
+      } else {
+        themeLabel.textContent = "Dark";
+        themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>';
+      }
     }
-
+    const savedTheme = localStorage.getItem("gy-theme");
+    if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+      setTheme("dark");
+    }
     themeToggle.addEventListener("click", () => {
       setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
     });
 
-    // Project detail sheet
+    // ─── Liquid glass intensity slider (drives blur, saturation, tint & SVG refraction) ───
+    const glassSlider = document.getElementById("glassSlider");
+    const glassVal = document.getElementById("glassVal");
+    const refractMap = document.getElementById("refractMap");
+    function applyGlass(pct) {
+      const t = Math.max(0, Math.min(1, Number(pct) / 100));
+      root.style.setProperty("--glass-intensity", t.toFixed(2));
+      root.style.setProperty("--glass-blur", `${Math.round(t * 44)}px`);
+      root.style.setProperty("--glass-sat", `${Math.round(100 + t * 110)}%`);
+      root.style.setProperty("--glass-alpha", (0.14 + t * 0.72).toFixed(2));
+      root.style.setProperty("--glass-nav-alpha", (0.20 + t * 0.68).toFixed(2));
+      root.style.setProperty("--glass-strong-alpha", (0.36 + t * 0.56).toFixed(2));
+      root.style.setProperty("--glass-border-alpha", (0.24 + t * 0.70).toFixed(2));
+      root.style.setProperty("--glass-highlight-alpha", (0.30 + t * 0.68).toFixed(2));
+      if (refractMap) refractMap.setAttribute("scale", String(Math.round(t * 14)));
+      glassSlider.value = String(Math.round(t * 100));
+      glassVal.textContent = `${Math.round(t * 100)}%`;
+      localStorage.setItem("gy-glass", String(Math.round(t * 100)));
+    }
+    const savedGlass = localStorage.getItem("gy-glass");
+    applyGlass(savedGlass !== null ? savedGlass : 65);
+    glassSlider.addEventListener("input", (e) => applyGlass(e.target.value));
+
+    // ─── Project detail sheet ───
     const backdrop = document.getElementById("sheetBackdrop");
     const sheetMeta = document.getElementById("sheetMeta");
     const sheetTitle = document.getElementById("sheetTitle");
@@ -1245,12 +1477,10 @@
       backdrop.classList.add("open");
       document.body.style.overflow = "hidden";
     }
-
     function closeSheet() {
       backdrop.classList.remove("open");
       document.body.style.overflow = "";
     }
-
     document.querySelectorAll("[data-project]").forEach((btn) => {
       btn.addEventListener("click", () => openSheet(btn.dataset.project));
     });
@@ -1259,7 +1489,7 @@
     backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeSheet(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
 
-    // Copy email button
+    // ─── Copy email ───
     const copyBtn = document.getElementById("copyHandle");
     copyBtn.addEventListener("click", async () => {
       try {
@@ -1271,34 +1501,6 @@
         copyBtn.textContent = "gloryyusuf20@gmail.com";
       }
     });
-
-    // Liquid glass intensity slider (persisted)
-    const glassSlider = document.getElementById("glassSlider");
-    const glassVal = document.getElementById("glassVal");
-    function applyGlass(pct) {
-      const t = Math.max(0, Math.min(1, Number(pct) / 100));
-      const blur = Math.round(t * 44);
-      const sat = Math.round(100 + t * 105);
-      const alpha = (0.14 + t * 0.72).toFixed(2);
-      const navAlpha = (0.20 + t * 0.68).toFixed(2);
-      const strongAlpha = (0.36 + t * 0.56).toFixed(2);
-      const borderAlpha = (0.22 + t * 0.72).toFixed(2);
-      const highlightAlpha = (0.28 + t * 0.70).toFixed(2);
-      root.style.setProperty("--glass-intensity", t.toFixed(2));
-      root.style.setProperty("--glass-blur", `${blur}px`);
-      root.style.setProperty("--glass-sat", `${sat}%`);
-      root.style.setProperty("--glass-alpha", alpha);
-      root.style.setProperty("--glass-nav-alpha", navAlpha);
-      root.style.setProperty("--glass-strong-alpha", strongAlpha);
-      root.style.setProperty("--glass-border-alpha", borderAlpha);
-      root.style.setProperty("--glass-highlight-alpha", highlightAlpha);
-      glassSlider.value = String(Math.round(t * 100));
-      glassVal.textContent = `${Math.round(t * 100)}%`;
-      localStorage.setItem("gy-glass", String(Math.round(t * 100)));
-    }
-    const savedGlass = localStorage.getItem("gy-glass");
-    applyGlass(savedGlass !== null ? savedGlass : 65);
-    glassSlider.addEventListener("input", (e) => applyGlass(e.target.value));
 
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
