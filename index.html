@@ -1451,26 +1451,50 @@
       gap: 8px;
     }
 
-    .lofi-btn {
+    .lofi-group {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 9px 14px;
       border-radius: var(--radius-pill);
       background: var(--glass-nav);
       backdrop-filter: blur(calc(var(--glass-blur) + 4px)) saturate(calc(var(--glass-sat) + 15%));
       -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 4px)) saturate(calc(var(--glass-sat) + 15%));
       border: 1px solid var(--glass-border);
       box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12), inset 0 1px 0 var(--glass-highlight);
+      overflow: hidden;
+      transition: transform 0.3s var(--swift-spring);
+    }
+    .lofi-group:hover { transform: translateY(-2px); }
+
+    .lofi-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 12px 9px 14px;
+      border: none;
+      background: transparent;
       color: var(--ink);
       font-family: inherit;
       font-size: 0.78rem;
       font-weight: 500;
       cursor: pointer;
-      transition: transform 0.3s var(--swift-spring), background-color 0.2s ease;
+      white-space: nowrap;
+      transition: opacity 0.2s ease, transform 0.18s var(--ease);
     }
-    .lofi-btn:hover { transform: translateY(-2px); }
     .lofi-btn:active { transform: scale(0.95); }
+
+    .lofi-mode {
+      border: none;
+      border-left: 1px solid var(--glass-edge);
+      background: transparent;
+      color: var(--ink-subtle);
+      font-family: "Geist Mono", ui-monospace, monospace;
+      font-size: 0.72rem;
+      padding: 9px 12px 9px 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+    .lofi-mode:hover { color: var(--ink); background: var(--glass-edge); }
 
     .eq-bars {
       display: inline-flex;
@@ -1498,7 +1522,7 @@
     }
 
     @supports (backdrop-filter: url(#liquid-refract)) {
-      .lofi-btn {
+      .lofi-group {
         backdrop-filter: url(#liquid-refract) blur(calc(var(--glass-blur) * 0.45)) saturate(calc(var(--glass-sat) + 25%)) brightness(1.06);
       }
     }
@@ -1589,9 +1613,10 @@
       .theme-label { display: none; }
       .theme-btn { padding: 0 8px; }
       .dock-controls { right: 12px; bottom: 12px; gap: 6px; }
-      .lofi-btn { padding: 8px 11px; }
+      .lofi-btn { padding: 8px 9px 8px 11px; }
+      .lofi-mode { padding: 8px 9px 8px 7px; }
       .glass-control { padding: 8px 12px; gap: 8px; }
-      .glass-control input[type="range"] { width: 70px; }
+      .glass-control input[type="range"] { width: 66px; }
     }
   </style>
 </head>
@@ -1952,12 +1977,15 @@
     </footer>
   </main>
 
-  <!-- Bottom-right floating controls: Lo-Fi audio + Liquid Glass intensity -->
+  <!-- Bottom-right floating controls: Seamless audio pill (Ambient / SomaFM) + Glass intensity -->
   <div class="dock-controls">
-    <button class="lofi-btn" id="lofiToggle" type="button" aria-pressed="false" title="Toggle gentle generative lo-fi ambience">
-      <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-      <span id="lofiLabel">Lo-fi</span>
-    </button>
+    <div class="lofi-group" role="group" aria-label="Background music">
+      <button class="lofi-btn" id="lofiToggle" type="button" aria-pressed="false" title="Play or pause calm background audio">
+        <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span id="lofiLabel">Play</span>
+      </button>
+      <button class="lofi-mode" id="lofiMode" type="button" title="Switch between SomaFM Groove Salad stream and built-in Ambient">Radio</button>
+    </div>
     <div class="glass-control" role="group" aria-label="Liquid glass intensity">
       <label for="glassSlider">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2369,9 +2397,16 @@
       }
     }
 
-    // ─── Generative Lo-Fi Zen Ambience (pure Web Audio API, zero external MP3s) ───
+    // ─── Seamless Audio Pill: SomaFM Groove Salad live stream <-> Built-in Ambient chords ───
     const lofiToggle = document.getElementById("lofiToggle");
     const lofiLabel = document.getElementById("lofiLabel");
+    const lofiMode = document.getElementById("lofiMode");
+    const streamAudio = new Audio("https://ice2.somafm.com/groovesalad-128-aac");
+    streamAudio.crossOrigin = "anonymous";
+    streamAudio.preload = "none";
+    streamAudio.volume = 0.52;
+
+    let audioMode = "radio"; // "radio" (SomaFM Groove Salad) | "ambient" (Web Audio)
     let audioCtx = null, masterGain = null, chordTimer = null, isPlaying = false, chordIdx = 0;
     const CHORDS = [
       [174.61, 220.00, 261.63, 329.63], // Fmaj7
@@ -2393,7 +2428,6 @@
       lpf.connect(masterGain);
       masterGain.connect(audioCtx.destination);
 
-      // Soft warm rain / vinyl haze bed
       const bufLen = audioCtx.sampleRate * 2;
       const noiseBuf = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
       const data = noiseBuf.getChannelData(0);
@@ -2417,29 +2451,24 @@
       noiseFilter.connect(noiseGain);
       noiseGain.connect(masterGain);
       noise.start();
-
-      // Store filter node for chord voices
       audioCtx._lpf = lpf;
     }
 
     function playWarmChord() {
-      if (!audioCtx || !isPlaying) return;
+      if (!audioCtx || !isPlaying || audioMode !== "ambient") return;
       const now = audioCtx.currentTime;
       const freqs = CHORDS[chordIdx % CHORDS.length];
       chordIdx++;
-
       freqs.forEach((f, i) => {
         const osc = audioCtx.createOscillator();
         const g = audioCtx.createGain();
         osc.type = i === 0 ? "triangle" : "sine";
         osc.frequency.setValueAtTime(f, now);
         osc.detune.setValueAtTime((Math.random() - 0.5) * 6, now);
-
         const peak = i === 0 ? 0.14 : 0.065;
         g.gain.setValueAtTime(0.0001, now);
         g.gain.exponentialRampToValueAtTime(peak, now + 0.55 + i * 0.06);
         g.gain.exponentialRampToValueAtTime(0.0001, now + 4.3);
-
         osc.connect(g);
         g.connect(audioCtx._lpf);
         osc.start(now + i * 0.04);
@@ -2447,29 +2476,73 @@
       });
     }
 
-    lofiToggle.addEventListener("click", async () => {
+    function stopAmbient() {
+      clearInterval(chordTimer);
+      if (audioCtx && masterGain) {
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+        masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.45);
+      }
+    }
+
+    async function startAmbient() {
       if (!audioCtx) initLofiAudio();
       if (audioCtx.state === "suspended") await audioCtx.resume();
       const now = audioCtx.currentTime;
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+      masterGain.gain.linearRampToValueAtTime(0.28, now + 0.75);
+      playWarmChord();
+      clearInterval(chordTimer);
+      chordTimer = setInterval(playWarmChord, 4200);
+    }
+
+    async function syncPlayback() {
       if (!isPlaying) {
-        isPlaying = true;
-        masterGain.gain.cancelScheduledValues(now);
-        masterGain.gain.setValueAtTime(masterGain.gain.value, now);
-        masterGain.gain.linearRampToValueAtTime(0.28, now + 0.8);
-        playWarmChord();
-        chordTimer = setInterval(playWarmChord, 4200);
-        lofiToggle.classList.add("playing");
-        lofiToggle.setAttribute("aria-pressed", "true");
-        lofiLabel.textContent = "Playing";
-      } else {
-        isPlaying = false;
-        clearInterval(chordTimer);
-        masterGain.gain.cancelScheduledValues(now);
-        masterGain.gain.setValueAtTime(masterGain.gain.value, now);
-        masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.5);
+        streamAudio.pause();
+        stopAmbient();
         lofiToggle.classList.remove("playing");
         lofiToggle.setAttribute("aria-pressed", "false");
-        lofiLabel.textContent = "Lo-fi";
+        lofiLabel.textContent = "Play";
+        return;
+      }
+      lofiToggle.classList.add("playing");
+      lofiToggle.setAttribute("aria-pressed", "true");
+      lofiLabel.textContent = audioMode === "radio" ? "Chill" : "Zen";
+      if (audioMode === "radio") {
+        stopAmbient();
+        try {
+          await streamAudio.play();
+        } catch {
+          // Seamless fallback to built-in ambient if stream is unreachable
+          audioMode = "ambient";
+          lofiMode.textContent = "Ambient";
+          lofiLabel.textContent = "Zen";
+          await startAmbient();
+        }
+      } else {
+        streamAudio.pause();
+        await startAmbient();
+      }
+    }
+
+    lofiToggle.addEventListener("click", () => {
+      isPlaying = !isPlaying;
+      syncPlayback();
+    });
+
+    lofiMode.addEventListener("click", () => {
+      audioMode = audioMode === "radio" ? "ambient" : "radio";
+      lofiMode.textContent = audioMode === "radio" ? "Radio" : "Ambient";
+      if (isPlaying) syncPlayback();
+    });
+
+    streamAudio.addEventListener("error", () => {
+      if (isPlaying && audioMode === "radio") {
+        audioMode = "ambient";
+        lofiMode.textContent = "Ambient";
+        syncPlayback();
       }
     });
 
