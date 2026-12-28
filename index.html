@@ -403,14 +403,14 @@
       }
     }
 
-    /* ─── Nigerian GP card: Spa track outline <-> F1 battle lineart pan + subtle checkered border ─── */
+    /* ─── Nigerian GP card: real F1 hero photo reel with slow Ken Burns pans & checkered border ─── */
     .ngp-art {
-      opacity: 0.56 !important;
+      opacity: 0.58 !important;
       width: 66% !important;
     }
 
     .glass-interactive:hover .ngp-art {
-      opacity: 0.72 !important;
+      opacity: 0.78 !important;
     }
 
     .ngp-checker {
@@ -419,6 +419,7 @@
       width: 100%;
       height: 8px;
       pointer-events: none;
+      z-index: 4;
       opacity: 0.16;
       background-image:
         linear-gradient(45deg, currentColor 25%, transparent 25%),
@@ -432,34 +433,42 @@
     .ngp-checker.top { top: 0; }
     .ngp-checker.bottom { bottom: 0; }
 
-    .ngp-scene {
+    .ngp-shot {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       opacity: 0;
-      transform: scale(0.97);
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
+      overflow: hidden;
+      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity;
     }
 
-    .ngp-art[data-scene="spa"] .ngp-scene-spa,
-    .ngp-art[data-scene="battle"] .ngp-scene-battle {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .ngp-battle-pan {
-      width: 135%;
+    .ngp-shot img {
+      width: 100%;
       height: 100%;
-      transform: translateX(0%);
-      transition: transform 4.2s linear;
+      object-fit: cover;
+      display: block;
+      filter: saturate(0.76) contrast(1.06);
+      transform: scale(1.04) translate3d(0, 0, 0);
+      transition: transform 5.6s linear;
       will-change: transform;
     }
 
-    .ngp-art[data-scene="battle"] .ngp-battle-pan {
-      transform: translateX(-22%);
-    }
+    /* Shot 1: Wide pack battle slow pan left-to-right */
+    .ngp-shot-1 img { object-position: 62% 52%; }
+    .ngp-art[data-shot="1"] .ngp-shot-1 { opacity: 1; }
+    .ngp-art[data-shot="1"] .ngp-shot-1 img { transform: scale(1.16) translate3d(-4%, -2%, 0); }
+
+    /* Shot 2: Tight apex battle close-up push-in */
+    .ngp-shot-2 img { object-position: 68% 66%; transform: scale(1.52) translate3d(2%, 0, 0); }
+    .ngp-art[data-shot="2"] .ngp-shot-2 { opacity: 1; }
+    .ngp-art[data-shot="2"] .ngp-shot-2 img { transform: scale(1.72) translate3d(-5%, -3%, 0); }
+
+    /* Shot 3: Low three-quarter F1 hero nose & wing slow pan */
+    .ngp-shot-3 img { object-position: 54% 62%; transform: scale(1.06) translate3d(2%, 0, 0); }
+    .ngp-art[data-shot="3"] .ngp-shot-3 { opacity: 1; }
+    .ngp-art[data-shot="3"] .ngp-shot-3 img { transform: scale(1.18) translate3d(-4%, 2%, 0); }
 
     .ngp-dots {
       position: absolute;
@@ -467,8 +476,8 @@
       bottom: 14px;
       display: flex;
       gap: 6px;
-      z-index: 4;
-      opacity: 0.7;
+      z-index: 5;
+      opacity: 0.78;
     }
 
     .ngp-dot {
@@ -480,9 +489,10 @@
       transition: opacity 0.3s ease, transform 0.3s var(--spring);
     }
 
-    .ngp-art[data-scene="spa"] .ngp-dot-spa,
-    .ngp-art[data-scene="battle"] .ngp-dot-battle {
-      opacity: 0.85;
+    .ngp-art[data-shot="1"] .ngp-dot-1,
+    .ngp-art[data-shot="2"] .ngp-dot-2,
+    .ngp-art[data-shot="3"] .ngp-dot-3 {
+      opacity: 0.9;
       transform: scale(1.25);
     }
 
@@ -1326,83 +1336,22 @@
 
         <!-- Nigerian Grand Prix -->
         <button class="card glass glass-interactive tilt-card reveal" style="--delay:40ms" type="button" data-project="nigerian-gp">
-          <div class="card-art ngp-art" id="ngpArt" data-scene="spa" aria-hidden="true">
-            <!-- Subtle checkered flag border trim -->
+          <div class="card-art ngp-art" id="ngpArt" data-shot="1" aria-hidden="true">
             <div class="ngp-checker top"></div>
             <div class="ngp-checker bottom"></div>
-
-            <!-- Scene 1: Spa-Francorchamps track outline with live racing dot -->
-            <div class="ngp-scene ngp-scene-spa">
-              <svg viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-                <defs>
-                  <path id="spaTrack" d="M 102 152 L 122 158 C 128 160 132 152 128 144 C 122 132 136 124 148 118 C 160 112 170 98 186 78 C 198 62 216 48 242 40 L 298 32 C 314 30 322 44 316 56 L 306 72 C 300 82 316 90 318 104 C 320 116 302 120 292 126 C 282 132 288 150 274 156 C 258 162 246 146 232 146 C 218 146 206 168 188 172 C 170 176 158 156 144 162 L 124 172 C 114 176 96 170 94 160 C 92 154 96 150 102 152 Z"/>
-                </defs>
-                <!-- Subtle wide asphalt bed -->
-                <use href="#spaTrack" stroke="currentColor" stroke-opacity="0.14" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
-                <!-- Crisp lineart track center -->
-                <use href="#spaTrack" stroke="currentColor" stroke-opacity="0.58" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-                <!-- Start/Finish mark near La Source -->
-                <line x1="112" y1="146" x2="108" y2="164" stroke="currentColor" stroke-opacity="0.7" stroke-width="2.2"/>
-                <!-- Subtle corner label -->
-                <text x="208" y="200" text-anchor="middle" fill="currentColor" fill-opacity="0.38" font-family="Inter,sans-serif" font-size="9.5" letter-spacing="0.16em">SPA-FRANCORCHAMPS</text>
-                <!-- Moving racing dot halo + core (3s per lap) -->
-                <circle r="8" fill="#16a34a" fill-opacity="0.28">
-                  <animateMotion dur="3s" repeatCount="indefinite" rotate="auto">
-                    <mpath href="#spaTrack"/>
-                  </animateMotion>
-                </circle>
-                <circle r="3.8" fill="#16a34a">
-                  <animateMotion dur="3s" repeatCount="indefinite" rotate="auto">
-                    <mpath href="#spaTrack"/>
-                  </animateMotion>
-                </circle>
-              </svg>
+            <div class="ngp-shot ngp-shot-1">
+              <img src="./assets/ngp-battle.jpg" alt="" loading="lazy" />
             </div>
-
-            <!-- Scene 2: Slow-pan clean lineart hero shot of two F1 cars battling wheel-to-wheel -->
-            <div class="ngp-scene ngp-scene-battle">
-              <div class="ngp-battle-pan">
-                <svg viewBox="0 0 480 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-                  <!-- Horizon / track speed lines (negative space) -->
-                  <line x1="0" y1="168" x2="480" y2="168" stroke="currentColor" stroke-opacity="0.24" stroke-width="1.2"/>
-                  <line x1="20" y1="142" x2="140" y2="142" stroke="currentColor" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="14 10"/>
-                  <line x1="10" y1="108" x2="96" y2="108" stroke="currentColor" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="8 12"/>
-                  <line x1="28" y1="74" x2="120" y2="74" stroke="currentColor" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="12 10"/>
-
-                  <!-- Rear battling F1 car (clean minimalist lineart, offset behind) -->
-                  <g transform="translate(88 68)" stroke="currentColor" stroke-opacity="0.46" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 40 L26 22 L42 22 L38 40 Z"/> <!-- Rear wing -->
-                    <path d="M36 42 L84 36 L112 24 C126 22 138 26 148 34 L198 42 L214 48 L194 52 L34 52 Z"/> <!-- Chassis/nose -->
-                    <path d="M116 32 L134 26 L146 32"/> <!-- Halo -->
-                    <circle cx="54" cy="52" r="14" fill="var(--bg)" fill-opacity="0.45"/>
-                    <circle cx="54" cy="52" r="7" stroke-opacity="0.35"/>
-                    <circle cx="176" cy="52" r="13.5" fill="var(--bg)" fill-opacity="0.45"/>
-                    <circle cx="176" cy="52" r="6.5" stroke-opacity="0.35"/>
-                    <path d="M202 48 L224 48"/> <!-- Front wing -->
-                  </g>
-
-                  <!-- Lead battling F1 car (crisp foreground negative-space silhouette) -->
-                  <g transform="translate(182 102)" stroke="currentColor" stroke-opacity="0.72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M10 38 L22 18 L40 18 L36 38 Z" fill="currentColor" fill-opacity="0.06"/> <!-- Rear wing -->
-                    <path d="M34 40 L86 34 L118 20 C134 18 148 22 158 32 L216 40 L236 48 L210 52 L32 52 Z" fill="currentColor" fill-opacity="0.08"/> <!-- Body -->
-                    <path d="M122 29 L142 22 L156 29"/> <!-- Halo -->
-                    <path d="M88 38 L152 38" stroke-opacity="0.3"/> <!-- Sidepod line -->
-                    <circle cx="52" cy="52" r="15" fill="var(--bg)" fill-opacity="0.65"/>
-                    <circle cx="52" cy="52" r="7.5" stroke-opacity="0.5"/>
-                    <circle cx="188" cy="52" r="14.5" fill="var(--bg)" fill-opacity="0.65"/>
-                    <circle cx="188" cy="52" r="7" stroke-opacity="0.5"/>
-                    <path d="M220 48 L244 48" stroke-width="2.2"/> <!-- Front wing -->
-                    <!-- Slipstream accent line -->
-                    <path d="M-26 24 H8 M-38 36 H4" stroke="#16a34a" stroke-opacity="0.55" stroke-width="1.3"/>
-                  </g>
-
-                  <text x="360" y="198" text-anchor="middle" fill="currentColor" fill-opacity="0.34" font-family="Inter,sans-serif" font-size="9.5" letter-spacing="0.16em">WHEEL TO WHEEL</text>
-                </svg>
-              </div>
+            <div class="ngp-shot ngp-shot-2">
+              <img src="./assets/ngp-battle.jpg" alt="" loading="lazy" />
+            </div>
+            <div class="ngp-shot ngp-shot-3">
+              <img src="./assets/ngp-hero.jpg" alt="" loading="lazy" />
             </div>
             <div class="ngp-dots" aria-hidden="true">
-              <span class="ngp-dot ngp-dot-spa"></span>
-              <span class="ngp-dot ngp-dot-battle"></span>
+              <span class="ngp-dot ngp-dot-1"></span>
+              <span class="ngp-dot ngp-dot-2"></span>
+              <span class="ngp-dot ngp-dot-3"></span>
             </div>
           </div>
           <div class="card-content">
@@ -2045,36 +1994,21 @@
       }
     });
 
-    // ─── Nigerian GP card: 2 laps (6s @ 3s/lap) on Spa → F1 battle (4.5s) → repeat ───
+    // ─── Nigerian GP card: 3 slow-pan cinematic F1 camera angles ───
     const ngpArt = document.getElementById("ngpArt");
     const ngpCard = document.querySelector('[data-project="nigerian-gp"]');
     if (ngpArt) {
-      let ngpState = "spa";
-      let ngpHovering = false;
-      let ngpTimer = null;
-      const setNgpScene = (scene) => {
-        ngpState = scene;
-        ngpArt.setAttribute("data-scene", scene);
+      let shot = 1;
+      const setShot = (n) => {
+        shot = n;
+        ngpArt.setAttribute("data-shot", String(n));
       };
-      const scheduleNext = () => {
-        clearTimeout(ngpTimer);
-        const delay = ngpState === "spa" ? 6000 : 4500;
-        ngpTimer = setTimeout(() => {
-          if (!ngpHovering) setNgpScene(ngpState === "spa" ? "battle" : "spa");
-          scheduleNext();
-        }, delay);
-      };
-      scheduleNext();
+      setInterval(() => {
+        setShot(shot >= 3 ? 1 : shot + 1);
+      }, 4800);
       if (ngpCard) {
         ngpCard.addEventListener("pointerenter", () => {
-          ngpHovering = true;
-          clearTimeout(ngpTimer);
-          setNgpScene("battle");
-        });
-        ngpCard.addEventListener("pointerleave", () => {
-          ngpHovering = false;
-          setNgpScene("spa");
-          scheduleNext();
+          setShot(shot >= 3 ? 1 : shot + 1);
         });
       }
     }
