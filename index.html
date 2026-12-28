@@ -808,6 +808,9 @@
     .chip-node   { --chip-bg: rgba(51,153,51,0.11);  --chip-border: rgba(51,153,51,0.22);  --chip-ink: #267326; }
     .chip-aws    { --chip-bg: rgba(230,126,0,0.11);  --chip-border: rgba(230,126,0,0.24);  --chip-ink: #b36200; }
     .chip-html   { --chip-bg: rgba(227,79,38,0.11);  --chip-border: rgba(227,79,38,0.22);  --chip-ink: #b83b1a; }
+    .chip-js     { --chip-bg: rgba(234,179,8,0.14);  --chip-border: rgba(202,138,4,0.28);  --chip-ink: #854d0e; }
+    .chip-cf     { --chip-bg: rgba(243,128,32,0.12); --chip-border: rgba(243,128,32,0.25); --chip-ink: #c2410c; }
+    .chip-sim    { --chip-bg: rgba(14,165,233,0.11); --chip-border: rgba(14,165,233,0.24); --chip-ink: #0369a1; }
 
     [data-theme="dark"] .chip-ts     { --chip-ink: #7cb6f5; }
     [data-theme="dark"] .chip-rust   { --chip-ink: #f39582; }
@@ -821,6 +824,9 @@
     [data-theme="dark"] .chip-node   { --chip-ink: #86efac; }
     [data-theme="dark"] .chip-aws    { --chip-ink: #fdba74; }
     [data-theme="dark"] .chip-html   { --chip-ink: #fca5a5; }
+    [data-theme="dark"] .chip-js     { --chip-ink: #fde047; }
+    [data-theme="dark"] .chip-cf     { --chip-ink: #fdba74; }
+    [data-theme="dark"] .chip-sim    { --chip-ink: #7dd3fc; }
 
     .arrow-link {
       font-size: var(--text-sm);
@@ -1235,8 +1241,34 @@
           </div>
         </button>
 
+        <!-- Nigerian Grand Prix -->
+        <button class="card glass glass-interactive tilt-card reveal" style="--delay:40ms" type="button" data-project="nigerian-gp">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+              <!-- Clean low-poly Formula circuit track loop -->
+              <path d="M112 162 C92 162, 86 128, 114 114 L158 92 C178 82, 166 50, 198 44 C236 38, 286 58, 294 94 C300 124, 266 136, 242 132 C214 128, 212 166, 178 168 Z" stroke="currentColor" stroke-opacity="0.34" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M112 162 C92 162, 86 128, 114 114 L158 92 C178 82, 166 50, 198 44 C236 38, 286 58, 294 94 C300 124, 266 136, 242 132 C214 128, 212 166, 178 168 Z" stroke="var(--bg)" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="6 7"/>
+              <circle cx="198" cy="44" r="4.5" fill="currentColor" fill-opacity="0.55"/>
+              <circle cx="294" cy="94" r="4.5" fill="#16a34a" fill-opacity="0.72"/>
+              <circle cx="114" cy="114" r="3.5" fill="currentColor" fill-opacity="0.4"/>
+              <line x1="168" y1="158" x2="174" y2="178" stroke="currentColor" stroke-opacity="0.55" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div class="card-content">
+            <div>
+              <div class="card-meta">Game &amp; Physics · 2026 · Private</div>
+              <h3>Nigerian Grand Prix</h3>
+              <p>Low-poly Formula 1 browser racing game set on Nigerian circuits — Arcade traffic &amp; Simulation mode with DRS, tyre wear, and pit strategy.</p>
+            </div>
+            <div class="card-foot">
+              <div class="stack-row" data-chips="JavaScript,Simulation,Cloudflare"></div>
+              <span class="arrow-link">Inspect &rarr;</span>
+            </div>
+          </div>
+        </button>
+
         <!-- MLOps -->
-        <button class="card glass glass-interactive tilt-card reveal" style="--delay:60ms" type="button" data-project="mlops">
+        <button class="card glass glass-interactive tilt-card reveal" style="--delay:80ms" type="button" data-project="mlops">
           <div class="card-art" aria-hidden="true">
             <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
               <path d="M20 170 C90 170, 100 70, 170 70 C240 70, 250 140, 320 95" stroke="currentColor" stroke-opacity="0.38" stroke-width="2"/>
@@ -1288,7 +1320,7 @@
         </button>
 
         <!-- Terraform -->
-        <button class="card compact glass glass-interactive tilt-card reveal" style="--delay:40ms" type="button" data-project="terraform">
+        <button class="card glass glass-interactive tilt-card reveal" style="--delay:40ms" type="button" data-project="terraform">
           <div class="card-art" aria-hidden="true">
             <svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
               <g stroke="currentColor" stroke-opacity="0.3" stroke-width="1.3">
@@ -1314,7 +1346,7 @@
         </button>
 
         <!-- Substack2Markdown -->
-        <button class="card compact glass glass-interactive tilt-card reveal" style="--delay:100ms" type="button" data-project="substack">
+        <button class="card glass glass-interactive tilt-card reveal" style="--delay:100ms" type="button" data-project="substack">
           <div class="card-art" aria-hidden="true">
             <svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
               <rect x="108" y="26" width="124" height="168" rx="14" stroke="currentColor" stroke-opacity="0.28" fill="currentColor" fill-opacity="0.04" stroke-width="1.3"/>
@@ -1342,7 +1374,7 @@
         </button>
 
         <!-- CI/CD -->
-        <button class="card compact glass glass-interactive tilt-card reveal" style="--delay:160ms" type="button" data-project="cicd-loan">
+        <button class="card glass glass-interactive tilt-card reveal" style="--delay:140ms" type="button" data-project="cicd-loan">
           <div class="card-art" aria-hidden="true">
             <svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
               <g stroke="currentColor" stroke-opacity="0.34" stroke-width="1.8" stroke-linecap="round">
@@ -1511,6 +1543,15 @@
         stack: ["TypeScript", "Rust / Soroban", "Node.js", "HTTP 402", "Stellar Testnet"],
         url: "https://github.com/TheHydratedPelicanCoder/orbit-pay"
       },
+      "nigerian-gp": {
+        meta: "Game & Physics · 2026 · Private Repo",
+        title: "Nigerian Grand Prix",
+        summary: "A low-poly Formula 1-style racing game for the browser set on Nigerian circuits, built in zero-install HTML, CSS, and JavaScript with a single-file bundler.",
+        problem: "Balances two distinct experiences in one lightweight browser engine: Arcade mode (power-ups, danfo & keke traffic, 5 teams) and Simulation mode (full physics model, DRS, tyre wear, qualifying, pit strategy AI, and 10 teams).",
+        stack: ["JavaScript", "HTML", "Simulation", "Cloudflare"],
+        url: "mailto:gloryyusuf20@gmail.com?subject=Nigerian%20Grand%20Prix%20demo%20request",
+        cta: "Request demo →"
+      },
       "mlops": {
         meta: "Automation · 2025",
         title: "MLOps Sentiment Pipeline",
@@ -1610,6 +1651,18 @@
       "Stellar Testnet": {
         cls: "chip-ts",
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 16L20 8M4 12l16-8M4 20l16-8"/></svg>'
+      },
+      "JavaScript": {
+        cls: "chip-js",
+        icon: '<svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="4" fill="#F7DF1E"/><text x="14.5" y="18.2" text-anchor="middle" fill="#111" font-family="Inter,sans-serif" font-weight="800" font-size="11.5">JS</text></svg>'
+      },
+      "Cloudflare": {
+        cls: "chip-cf",
+        icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 17H7.2a3.7 3.7 0 0 1-.4-7.4 5 5 0 0 1 9.5-1.1 3.2 3.2 0 0 1 2.5 3.1 2.9 2.9 0 0 1-2.3 5.4z"/></svg>'
+      },
+      "Simulation": {
+        cls: "chip-sim",
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 12l4-3"/></svg>'
       }
     };
 
@@ -1804,6 +1857,8 @@
       sheetProblem.textContent = p.problem;
       renderChips(sheetStack, p.stack);
       sheetLink.href = p.url;
+      sheetLink.textContent = p.cta || "View on GitHub →";
+      sheetLink.target = p.url.startsWith("mailto:") ? "_self" : "_blank";
       backdrop.classList.add("open");
       document.body.style.overflow = "hidden";
     }
