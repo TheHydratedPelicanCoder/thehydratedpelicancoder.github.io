@@ -11,11 +11,11 @@
   <style>
     /* ─── Design Tokens (Clear optical glass + livelier natural colour, zero neon slop) ─── */
     :root {
-      --bg: #eef2f7;
-      --bg-orb-1: rgba(96, 165, 250, 0.42);   /* sunlit sky blue */
-      --bg-orb-2: rgba(251, 191, 128, 0.36);  /* warm daylight amber */
-      --bg-orb-3: rgba(52, 211, 170, 0.32);   /* soft coastal teal */
-      --cursor-glow: rgba(56, 148, 240, 0.24);
+      --bg: #eef2f6;
+      --bg-orb-1: rgba(96, 165, 250, 0.34);   /* diffused sky light */
+      --bg-orb-2: rgba(251, 191, 128, 0.30);  /* diffused warm daylight */
+      --bg-orb-3: rgba(52, 211, 170, 0.26);   /* diffused coastal teal */
+      --cursor-glow: rgba(56, 148, 240, 0.20);
 
       /* Clear, see-through optical liquid glass defaults (not milky frosted) */
       --glass-intensity: 0.32;
@@ -39,9 +39,9 @@
       --sheen: rgba(255, 255, 255, 0.72);
       --art-ink: rgba(15, 23, 42, 0.74);
 
-      --ink: #0f1217;
-      --ink-muted: #3c4352;
-      --ink-subtle: #556075;
+      --ink: #090c11;
+      --ink-muted: #2d3442;
+      --ink-subtle: #4b5565;
       --accent: #0071e3;
       --status: #1f8a5b;
 
@@ -136,21 +136,33 @@
       overflow: hidden;
     }
 
+    /* ─── Slow-moving diffused skylight background ─── */
     .orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(92px);
-      will-change: transform;
-      animation: drift 24s ease-in-out infinite alternate;
+      filter: blur(112px);
+      will-change: transform, opacity;
+      animation: skylightDriftA 30s ease-in-out infinite alternate;
     }
 
-    .orb-1 { width: 58vw; height: 58vw; top: -20vw; left: -12vw; background: var(--bg-orb-1); }
-    .orb-2 { width: 52vw; height: 52vw; top: 14vh; right: -16vw; background: var(--bg-orb-2); animation-delay: -9s; animation-duration: 28s; }
-    .orb-3 { width: 46vw; height: 46vw; bottom: -18vw; left: 22vw; background: var(--bg-orb-3); animation-delay: -15s; animation-duration: 32s; }
+    .orb-1 { width: 68vw; height: 68vw; top: -22vw; left: -14vw; background: var(--bg-orb-1); }
+    .orb-2 { width: 62vw; height: 62vw; top: 10vh; right: -18vw; background: var(--bg-orb-2); animation: skylightDriftB 36s ease-in-out -10s infinite alternate; }
+    .orb-3 { width: 58vw; height: 58vw; bottom: -20vw; left: 16vw; background: var(--bg-orb-3); animation: skylightDriftC 42s ease-in-out -18s infinite alternate; }
 
-    @keyframes drift {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(3vw, 2.5vh, 0) scale(1.06); }
+    @keyframes skylightDriftA {
+      0%   { transform: translate3d(0, 0, 0) scale(1);       opacity: 0.92; }
+      50%  { transform: translate3d(8vw, 6vh, 0) scale(1.1); opacity: 0.72; }
+      100% { transform: translate3d(4vw, 14vh, 0) scale(1.04); opacity: 0.96; }
+    }
+    @keyframes skylightDriftB {
+      0%   { transform: translate3d(0, 0, 0) scale(1.02);       opacity: 0.85; }
+      50%  { transform: translate3d(-10vw, 8vh, 0) scale(1.12); opacity: 0.65; }
+      100% { transform: translate3d(-4vw, -6vh, 0) scale(0.96); opacity: 0.92; }
+    }
+    @keyframes skylightDriftC {
+      0%   { transform: translate3d(0, 0, 0) scale(0.96);      opacity: 0.78; }
+      50%  { transform: translate3d(9vw, -8vh, 0) scale(1.12); opacity: 0.98; }
+      100% { transform: translate3d(-6vw, -4vh, 0) scale(1.02); opacity: 0.72; }
     }
 
     /* Global mouse-following soft glow */
@@ -407,12 +419,18 @@
 
     /* ─── Nigerian GP card: real F1 hero photo reel with slow Ken Burns pans & checkered border ─── */
     .ngp-art {
-      opacity: 0.58 !important;
-      width: 66% !important;
+      opacity: 0.54 !important;
+      width: 60% !important;
+      mask-image: linear-gradient(to left, #000 18%, rgba(0, 0, 0, 0.58) 44%, transparent 78%) !important;
+      -webkit-mask-image: linear-gradient(to left, #000 18%, rgba(0, 0, 0, 0.58) 44%, transparent 78%) !important;
     }
 
     .glass-interactive:hover .ngp-art {
-      opacity: 0.78 !important;
+      opacity: 0.74 !important;
+    }
+
+    [data-theme="light"] [data-project="nigerian-gp"] .card-content {
+      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
     }
 
     .ngp-checker {
