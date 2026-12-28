@@ -441,35 +441,35 @@
     }
 
     .ngp-scene-spa {
-      animation: ngpShowSpa 14s ease-in-out infinite;
+      animation: ngpShowSpa 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
 
     .ngp-scene-battle {
-      animation: ngpShowBattle 14s ease-in-out infinite;
+      animation: ngpShowBattle 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
 
     .ngp-battle-pan {
       width: 135%;
       height: 100%;
-      animation: ngpPan 14s ease-in-out infinite;
+      animation: ngpPan 8s linear infinite;
       will-change: transform;
     }
 
     @keyframes ngpShowSpa {
-      0%, 42% { opacity: 1; }
-      52%, 90% { opacity: 0; }
-      100% { opacity: 1; }
+      0%, 34%   { opacity: 1; transform: scale(1); }
+      46%, 86%  { opacity: 0; transform: scale(1.05); }
+      100%      { opacity: 1; transform: scale(1); }
     }
 
     @keyframes ngpShowBattle {
-      0%, 42% { opacity: 0; }
-      52%, 90% { opacity: 1; }
-      100% { opacity: 0; }
+      0%, 34%   { opacity: 0; transform: scale(0.97); }
+      46%, 86%  { opacity: 1; transform: scale(1); }
+      100%      { opacity: 0; transform: scale(0.97); }
     }
 
     @keyframes ngpPan {
-      0%, 45% { transform: translateX(0%); }
-      92%, 100% { transform: translateX(-22%); }
+      0%, 34%   { transform: translateX(0%); }
+      92%, 100% { transform: translateX(-24%); }
     }
 
     @media (prefers-reduced-motion: reduce) {
