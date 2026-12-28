@@ -496,79 +496,239 @@
       transform: scale(1.25);
     }
 
-    /* ─── Unique, calm metaphor animations per project card (no repetitive dots) ─── */
-    @keyframes orbitTiltA {
-      from { transform: rotate(0deg); }
-      to   { transform: rotate(360deg); }
-    }
-    @keyframes orbitTiltB {
-      from { transform: rotate(360deg); }
-      to   { transform: rotate(0deg); }
-    }
-    @keyframes clusterFire {
-      0%, 18%, 100% { fill-opacity: 0.14; stroke-opacity: 0.25; }
-      32%, 44%      { fill-opacity: 0.72; stroke-opacity: 0.85; }
-    }
-    @keyframes linkFire {
-      0%, 20%, 100% { stroke-opacity: 0.12; }
-      34%, 48%      { stroke-opacity: 0.62; }
-    }
-    @keyframes containerFloat {
-      0%, 100% { transform: translateY(0); }
-      50%      { transform: translateY(-4px); }
-    }
-    @keyframes apiBar {
-      0%, 10%  { transform: scaleX(0.15); opacity: 0.25; }
-      55%, 75% { transform: scaleX(1);    opacity: 0.65; }
-      100%     { transform: scaleX(0.15); opacity: 0.25; }
-    }
-    @keyframes blueprintDraw {
-      0%, 10%  { stroke-dashoffset: 60; opacity: 0.18; }
-      45%, 82% { stroke-dashoffset: 0;  opacity: 0.62; }
-      100%     { stroke-dashoffset: 60; opacity: 0.18; }
-    }
-    @keyframes mdLineGrow {
-      0%, 12%  { transform: scaleX(0.12); opacity: 0.15; }
-      42%, 82% { transform: scaleX(1);    opacity: 0.58; }
-      100%     { transform: scaleX(0.12); opacity: 0.15; }
-    }
-    @keyframes gateLight {
-      0%, 12%, 100% { fill-opacity: 0.04; stroke-opacity: 0.24; }
-      26%, 46%      { fill-opacity: 0.22; stroke-opacity: 0.76; }
+    /* ─── Sculptural, volumetric glass artwork (ui-ux-studio craft, zero stick-figure lines) ─── */
+    .art-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
     }
 
-    .orbit-ring-a { transform-origin: 290px 140px; animation: orbitTiltA 26s linear infinite; }
-    .orbit-ring-b { transform-origin: 290px 140px; animation: orbitTiltB 42s linear infinite; }
+    /* 1. orbit-pay: Shaded 3D glass planet + tilted atmospheric rings */
+    .planet-wrap {
+      position: absolute;
+      right: 14%;
+      top: 50%;
+      width: 190px;
+      height: 190px;
+      transform: translateY(-50%);
+    }
+    .planet-sphere {
+      position: absolute;
+      inset: 42px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.92) 0%, rgba(125, 185, 255, 0.55) 36%, rgba(15, 76, 160, 0.42) 74%, rgba(10, 30, 68, 0.45) 100%);
+      box-shadow:
+        inset -10px -12px 24px rgba(10, 35, 80, 0.35),
+        inset 6px 6px 16px rgba(255, 255, 255, 0.72),
+        0 18px 46px rgba(0, 113, 227, 0.28);
+      animation: softFloat 7s ease-in-out infinite;
+    }
+    .planet-ring {
+      position: absolute;
+      left: -24px;
+      right: -24px;
+      top: 66px;
+      height: 58px;
+      border-radius: 50%;
+      border: 14px solid rgba(255, 255, 255, 0.38);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.55),
+        inset 0 2px 10px rgba(0, 113, 227, 0.25);
+      transform: rotate(-18deg);
+      animation: ringDrift 9s ease-in-out infinite;
+    }
+    .planet-ring-outer {
+      position: absolute;
+      left: -52px;
+      right: -52px;
+      top: 52px;
+      height: 86px;
+      border-radius: 50%;
+      border: 2px solid rgba(13, 148, 136, 0.38);
+      transform: rotate(-18deg);
+      animation: ringDrift 9s ease-in-out -1.5s infinite;
+    }
+    .planet-halo {
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 152, 255, 0.32) 0%, rgba(13, 148, 136, 0.14) 55%, transparent 74%);
+      filter: blur(18px);
+      animation: softBreath 6.5s ease-in-out infinite;
+    }
 
-    .cf-1 { animation: clusterFire 6s ease-in-out 0s infinite; }
-    .cf-2 { animation: clusterFire 6s ease-in-out 1.4s infinite; }
-    .cf-3 { animation: clusterFire 6s ease-in-out 2.8s infinite; }
-    .lf-1 { animation: linkFire 6s ease-in-out 0.6s infinite; }
-    .lf-2 { animation: linkFire 6s ease-in-out 2.0s infinite; }
+    /* 2. MLOps Sentiment: soft layered neural aura clusters firing gently */
+    .aura-node {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(22px);
+      mix-blend-mode: normal;
+      will-change: transform, opacity;
+    }
+    .aura-1 {
+      width: 112px; height: 112px; right: 32%; top: 18%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.65), transparent 72%);
+      animation: auraPulse 6.5s ease-in-out 0s infinite;
+    }
+    .aura-2 {
+      width: 128px; height: 128px; right: 10%; top: 30%;
+      background: radial-gradient(circle, rgba(13, 148, 136, 0.62), transparent 72%);
+      animation: auraPulse 6.5s ease-in-out 1.9s infinite;
+    }
+    .aura-3 {
+      width: 98px; height: 98px; right: 20%; bottom: 10%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.56), transparent 72%);
+      animation: auraPulse 6.5s ease-in-out 3.6s infinite;
+    }
+    .aura-core {
+      position: absolute;
+      width: 58px; height: 58px; right: 24%; top: 38%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.85), rgba(16, 185, 129, 0.25));
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.22);
+      animation: softFloat 6.5s ease-in-out infinite;
+    }
 
-    .c-float-1 { animation: containerFloat 5.4s ease-in-out 0s infinite; }
-    .c-float-2 { animation: containerFloat 5.4s ease-in-out 1.1s infinite; }
-    .c-float-3 { animation: containerFloat 5.4s ease-in-out 2.2s infinite; }
-    .api-bar   { transform-box: fill-box; transform-origin: left center; animation: apiBar 4.8s ease-in-out infinite; }
+    /* 3. FastAPI Docker: isometric floating frosted glass slabs */
+    .slab-stack {
+      position: absolute;
+      right: 12%;
+      top: 50%;
+      width: 130px;
+      height: 130px;
+      transform: translateY(-50%) rotateX(58deg) rotateZ(-36deg);
+      transform-style: preserve-3d;
+    }
+    .slab {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(36, 150, 237, 0.22));
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.14);
+    }
+    .slab-1 { transform: translateZ(0px);   animation: slabFloat1 6s ease-in-out infinite; }
+    .slab-2 { transform: translateZ(26px);  animation: slabFloat2 6s ease-in-out 0.6s infinite; background: linear-gradient(135deg, rgba(255,255,255,0.62), rgba(0,150,136,0.24)); }
+    .slab-3 { transform: translateZ(52px);  animation: slabFloat3 6s ease-in-out 1.2s infinite; }
 
-    .bp-draw   { stroke-dasharray: 60; animation: blueprintDraw 6.4s ease-in-out infinite; }
-    .bp-draw-2 { stroke-dasharray: 60; animation: blueprintDraw 6.4s ease-in-out 0.5s infinite; }
+    /* 4. Terraform: sculpted architectural glass monoliths */
+    .monolith-wrap {
+      position: absolute;
+      right: 10%;
+      bottom: 12px;
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      height: 150px;
+    }
+    .monolith {
+      width: 44px;
+      border-radius: 14px 14px 6px 6px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.64), rgba(92, 78, 229, 0.18));
+      border: 1px solid rgba(255, 255, 255, 0.62);
+      box-shadow: 0 10px 26px rgba(92, 78, 229, 0.14);
+      transform-origin: bottom center;
+    }
+    .m-1 { height: 74%; animation: monolithRise 7s ease-in-out 0s infinite; }
+    .m-2 { height: 100%; animation: monolithRise 7s ease-in-out 0.8s infinite; background: linear-gradient(180deg, rgba(255,255,255,0.72), rgba(230,126,0,0.16)); }
+    .m-3 { height: 56%; animation: monolithRise 7s ease-in-out 1.6s infinite; }
 
-    .md-grow-1 { transform-box: fill-box; transform-origin: left center; animation: mdLineGrow 5.8s ease-in-out 0s infinite; }
-    .md-grow-2 { transform-box: fill-box; transform-origin: left center; animation: mdLineGrow 5.8s ease-in-out 0.45s infinite; }
-    .md-grow-3 { transform-box: fill-box; transform-origin: left center; animation: mdLineGrow 5.8s ease-in-out 0.9s infinite; }
-    .md-sheet  { animation: containerFloat 6.2s ease-in-out infinite; }
+    /* 5. Substack2Markdown: fanned translucent glass paper sheets */
+    .sheet-fan {
+      position: absolute;
+      right: 12%;
+      top: 50%;
+      width: 112px;
+      height: 138px;
+      transform: translateY(-50%);
+    }
+    .paper {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.24));
+      border: 1px solid rgba(255, 255, 255, 0.76);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transform-origin: bottom left;
+    }
+    .paper-back  { transform: rotate(-10deg) translate(-16px, 4px); opacity: 0.6; animation: fanBack 7s ease-in-out infinite; }
+    .paper-front { transform: rotate(2deg); animation: fanFront 7s ease-in-out infinite; }
+    .paper-bar   { height: 6px; border-radius: 99px; background: rgba(15, 23, 42, 0.16); }
+    .paper-bar.short { width: 62%; background: rgba(55, 118, 171, 0.34); }
 
-    .gate-1 { animation: gateLight 6.2s ease-in-out 0s infinite; }
-    .gate-2 { animation: gateLight 6.2s ease-in-out 1.6s infinite; }
-    .gate-3 { animation: gateLight 6.2s ease-in-out 3.2s infinite; }
+    /* 6. CI/CD: 3 luminous glass lens discs catching a calm traveling light */
+    .lens-row {
+      position: absolute;
+      right: 10%;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .lens-disc {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.65), 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+    .lens-1 { background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.85), rgba(245,158,11,0.34)); animation: lensWave 6s ease-in-out 0s infinite; }
+    .lens-2 { background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.85), rgba(14,165,233,0.34)); animation: lensWave 6s ease-in-out 1.4s infinite; }
+    .lens-3 { background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.85), rgba(16,185,129,0.42)); animation: lensWave 6s ease-in-out 2.8s infinite; }
+
+    [data-theme="dark"] .paper {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    [data-theme="dark"] .paper-bar { background: rgba(255, 255, 255, 0.22); }
+    [data-theme="dark"] .planet-ring { border-color: rgba(255, 255, 255, 0.24); }
+    [data-theme="dark"] .monolith { border-color: rgba(255, 255, 255, 0.24); }
+    [data-theme="dark"] .slab { border-color: rgba(255, 255, 255, 0.28); }
+    [data-theme="dark"] .lens-disc { border-color: rgba(255, 255, 255, 0.28); }
+
+    @keyframes softFloat {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-7px); }
+    }
+    @keyframes ringDrift {
+      0%, 100% { transform: rotate(-18deg) scale(1); }
+      50%      { transform: rotate(-13deg) scale(1.04); }
+    }
+    @keyframes softBreath {
+      0%, 100% { opacity: 0.72; transform: scale(0.96); }
+      50%      { opacity: 1;    transform: scale(1.08); }
+    }
+    @keyframes auraPulse {
+      0%, 100% { opacity: 0.42; transform: scale(0.92); }
+      50%      { opacity: 0.92; transform: scale(1.16); }
+    }
+    @keyframes slabFloat1 { 0%, 100% { transform: translateZ(0px); }  50% { transform: translateZ(8px); } }
+    @keyframes slabFloat2 { 0%, 100% { transform: translateZ(26px); } 50% { transform: translateZ(38px); } }
+    @keyframes slabFloat3 { 0%, 100% { transform: translateZ(52px); } 50% { transform: translateZ(68px); } }
+    @keyframes monolithRise {
+      0%, 100% { transform: scaleY(0.92); opacity: 0.74; }
+      50%      { transform: scaleY(1);    opacity: 1; }
+    }
+    @keyframes fanBack  { 0%, 100% { transform: rotate(-10deg) translate(-16px, 4px); } 50% { transform: rotate(-15deg) translate(-22px, 2px); } }
+    @keyframes fanFront { 0%, 100% { transform: rotate(2deg) translateY(0); } 50% { transform: rotate(5deg) translateY(-5px); } }
+    @keyframes lensWave {
+      0%, 100% { opacity: 0.55; transform: scale(0.94); }
+      45%      { opacity: 1;    transform: scale(1.08); }
+    }
 
     @media (prefers-reduced-motion: reduce) {
-      .orb, .featured-sheen, .orbit-ring-a, .orbit-ring-b,
-      .cf-1, .cf-2, .cf-3, .lf-1, .lf-2,
-      .c-float-1, .c-float-2, .c-float-3, .api-bar,
-      .bp-draw, .bp-draw-2, .md-grow-1, .md-grow-2, .md-grow-3, .md-sheet,
-      .gate-1, .gate-2, .gate-3 { animation: none; }
+      .orb, .featured-sheen, .planet-sphere, .planet-ring, .planet-ring-outer, .planet-halo,
+      .aura-1, .aura-2, .aura-3, .aura-core,
+      .slab-1, .slab-2, .slab-3, .m-1, .m-2, .m-3,
+      .paper-back, .paper-front, .lens-1, .lens-2, .lens-3 { animation: none; }
       html { scroll-behavior: auto; }
       .reveal { opacity: 1; transform: none; transition: none; }
       .cursor-glow { display: none; }
@@ -1370,27 +1530,15 @@
         <!-- Featured: StroopGate (orbit-pay) -->
         <button class="card featured glass glass-interactive tilt-card reveal" type="button" data-project="orbit-pay">
           <div class="featured-sheen" aria-hidden="true"></div>
-          <div class="card-art" aria-hidden="true">
-            <svg viewBox="0 0 420 280" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-              <!-- Tilted planetary orbit rings -->
-              <g transform="rotate(-14 290 140)">
-                <ellipse cx="290" cy="140" rx="126" ry="44" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/>
-                <ellipse cx="290" cy="140" rx="88" ry="30" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.1" stroke-dasharray="4 6"/>
-              </g>
-              <g class="orbit-ring-a">
-                <circle cx="290" cy="140" r="102" stroke="currentColor" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="3 9"/>
-                <circle cx="392" cy="140" r="6" fill="#0071e3" fill-opacity="0.55"/>
-                <circle cx="392" cy="140" r="12" stroke="#0071e3" stroke-opacity="0.22" stroke-width="1"/>
-              </g>
-              <g class="orbit-ring-b">
-                <circle cx="290" cy="140" r="70" stroke="currentColor" stroke-opacity="0.14" stroke-width="1"/>
-                <circle cx="220" cy="140" r="4" fill="#0d9488" fill-opacity="0.62"/>
-              </g>
-              <!-- Central planet body with subtle latitude arcs -->
-              <circle cx="290" cy="140" r="34" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.42" stroke-width="1.4"/>
-              <ellipse cx="290" cy="140" rx="34" ry="11" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
-              <ellipse cx="290" cy="140" rx="14" ry="34" stroke="currentColor" stroke-opacity="0.16" stroke-width="1"/>
-            </svg>
+          <div class="card-art" aria-hidden="true" style="opacity:0.92;">
+            <div class="art-stage">
+              <div class="planet-wrap">
+                <div class="planet-halo"></div>
+                <div class="planet-ring-outer"></div>
+                <div class="planet-sphere"></div>
+                <div class="planet-ring"></div>
+              </div>
+            </div>
           </div>
           <div class="card-content">
             <div>
@@ -1442,30 +1590,13 @@
 
         <!-- MLOps -->
         <button class="card glass glass-interactive tilt-card reveal" style="--delay:80ms" type="button" data-project="mlops">
-          <div class="card-art" aria-hidden="true">
-            <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-              <!-- Synaptic links firing left cluster -> center cluster -> right cluster -->
-              <g stroke="currentColor" stroke-width="1.3">
-                <line class="lf-1" x1="124" y1="68" x2="196" y2="54"/>
-                <line class="lf-1" x1="124" y1="68" x2="192" y2="112"/>
-                <line class="lf-1" x1="116" y1="124" x2="192" y2="112"/>
-                <line class="lf-1" x1="116" y1="124" x2="188" y2="164"/>
-                <line class="lf-2" x1="196" y1="54" x2="268" y2="86"/>
-                <line class="lf-2" x1="192" y1="112" x2="268" y2="86"/>
-                <line class="lf-2" x1="192" y1="112" x2="266" y2="146"/>
-                <line class="lf-2" x1="188" y1="164" x2="266" y2="146"/>
-              </g>
-              <!-- Cluster 1 (input) -->
-              <circle class="cf-1" cx="124" cy="68" r="8" fill="#059669" stroke="currentColor" stroke-width="1.2"/>
-              <circle class="cf-1" cx="116" cy="124" r="7" fill="#059669" stroke="currentColor" stroke-width="1.2"/>
-              <!-- Cluster 2 (hidden) -->
-              <circle class="cf-2" cx="196" cy="54" r="7.5" fill="#059669" stroke="currentColor" stroke-width="1.2"/>
-              <circle class="cf-2" cx="192" cy="112" r="9.5" fill="#059669" stroke="currentColor" stroke-width="1.2"/>
-              <circle class="cf-2" cx="188" cy="164" r="6.5" fill="#059669" stroke="currentColor" stroke-width="1.2"/>
-              <!-- Cluster 3 (output) -->
-              <circle class="cf-3" cx="268" cy="86" r="8.5" fill="#059669" stroke="currentColor" stroke-width="1.2"/>
-              <circle class="cf-3" cx="266" cy="146" r="7.5" fill="#059669" stroke="currentColor" stroke-width="1.2"/>
-            </svg>
+          <div class="card-art" aria-hidden="true" style="opacity:0.88;">
+            <div class="art-stage">
+              <div class="aura-node aura-1"></div>
+              <div class="aura-node aura-2"></div>
+              <div class="aura-node aura-3"></div>
+              <div class="aura-core"></div>
+            </div>
           </div>
           <div class="card-content">
             <div>
@@ -1482,17 +1613,14 @@
 
         <!-- FastAPI Docker -->
         <button class="card glass glass-interactive tilt-card reveal" style="--delay:120ms" type="button" data-project="fastapi-docker">
-          <div class="card-art" aria-hidden="true">
-            <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-              <g stroke="currentColor" stroke-width="1.3">
-                <rect class="c-float-1" x="132" y="34" width="64" height="44" rx="8" stroke-opacity="0.32" fill="currentColor" fill-opacity="0.06"/>
-                <rect class="c-float-2" x="206" y="34" width="64" height="44" rx="8" stroke-opacity="0.24" fill="currentColor" fill-opacity="0.04"/>
-                <rect class="c-float-3" x="108" y="88" width="64" height="44" rx="8" stroke-opacity="0.36" fill="currentColor" fill-opacity="0.06"/>
-                <rect class="c-float-1" x="182" y="88" width="64" height="44" rx="8" stroke-opacity="0.32" fill="currentColor" fill-opacity="0.05"/>
-                <rect x="132" y="142" width="138" height="46" rx="10" stroke-opacity="0.42" fill="currentColor" fill-opacity="0.06"/>
-                <rect class="api-bar" x="150" y="161" width="102" height="8" rx="4" fill="#2496ed" stroke="none"/>
-              </g>
-            </svg>
+          <div class="card-art" aria-hidden="true" style="opacity:0.86;">
+            <div class="art-stage">
+              <div class="slab-stack">
+                <div class="slab slab-1"></div>
+                <div class="slab slab-2"></div>
+                <div class="slab slab-3"></div>
+              </div>
+            </div>
           </div>
           <div class="card-content">
             <div>
@@ -1509,16 +1637,14 @@
 
         <!-- Terraform -->
         <button class="card glass glass-interactive tilt-card reveal" style="--delay:40ms" type="button" data-project="terraform">
-          <div class="card-art" aria-hidden="true">
-            <svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-              <g stroke="currentColor" stroke-opacity="0.34" stroke-width="1.3">
-                <rect class="bp-draw" x="100" y="34" width="126" height="58" rx="10" fill="currentColor" fill-opacity="0.04"/>
-                <rect class="bp-draw-2" x="100" y="112" width="58" height="74" rx="10" fill="currentColor" fill-opacity="0.04"/>
-                <rect class="bp-draw-2" x="168" y="112" width="58" height="74" rx="10" fill="currentColor" fill-opacity="0.05"/>
-                <line class="bp-draw" x1="129" y1="92" x2="129" y2="112"/>
-                <line class="bp-draw" x1="197" y1="92" x2="197" y2="112"/>
-              </g>
-            </svg>
+          <div class="card-art" aria-hidden="true" style="opacity:0.86;">
+            <div class="art-stage">
+              <div class="monolith-wrap">
+                <div class="monolith m-1"></div>
+                <div class="monolith m-2"></div>
+                <div class="monolith m-3"></div>
+              </div>
+            </div>
           </div>
           <div class="card-content">
             <div>
@@ -1535,19 +1661,19 @@
 
         <!-- Substack2Markdown -->
         <button class="card glass glass-interactive tilt-card reveal" style="--delay:100ms" type="button" data-project="substack">
-          <div class="card-art" aria-hidden="true">
-            <svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-              <g class="md-sheet">
-                <rect x="108" y="26" width="124" height="168" rx="14" stroke="currentColor" stroke-opacity="0.28" fill="currentColor" fill-opacity="0.04" stroke-width="1.3"/>
-                <g stroke="currentColor" stroke-linecap="round">
-                  <line x1="130" y1="58" x2="196" y2="58" stroke-opacity="0.48" stroke-width="2.5"/>
-                  <line class="md-grow-1" x1="130" y1="88" x2="210" y2="88" stroke-width="2"/>
-                  <line class="md-grow-2" x1="130" y1="112" x2="202" y2="112" stroke-width="2"/>
-                  <line class="md-grow-3" x1="130" y1="136" x2="212" y2="136" stroke-width="2"/>
-                  <line x1="130" y1="164" x2="184" y2="164" stroke-opacity="0.24" stroke-width="2"/>
-                </g>
-              </g>
-            </svg>
+          <div class="card-art" aria-hidden="true" style="opacity:0.86;">
+            <div class="art-stage">
+              <div class="sheet-fan">
+                <div class="paper paper-back"></div>
+                <div class="paper paper-front">
+                  <div class="paper-bar short"></div>
+                  <div class="paper-bar"></div>
+                  <div class="paper-bar" style="width:84%;"></div>
+                  <div class="paper-bar" style="width:72%;"></div>
+                  <div class="paper-bar" style="width:52%;margin-top:8px;"></div>
+                </div>
+              </div>
+            </div>
           </div>
           <div class="card-content">
             <div>
@@ -1564,19 +1690,14 @@
 
         <!-- CI/CD -->
         <button class="card glass glass-interactive tilt-card reveal" style="--delay:140ms" type="button" data-project="cicd-loan">
-          <div class="card-art" aria-hidden="true">
-            <svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-              <!-- 3-stage pipeline gates lighting sequentially: build -> test -> deploy -->
-              <g stroke="currentColor" stroke-width="1.4">
-                <line x1="104" y1="112" x2="242" y2="112" stroke-opacity="0.2"/>
-                <rect class="gate-1" x="88" y="88" width="42" height="48" rx="10" fill="#d97706"/>
-                <rect class="gate-2" x="150" y="88" width="42" height="48" rx="10" fill="#d97706"/>
-                <rect class="gate-3" x="212" y="88" width="42" height="48" rx="10" fill="#16a34a"/>
-                <path d="M101 112 l5 5 10 -10" stroke-opacity="0.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M163 112 l5 5 10 -10" stroke-opacity="0.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M225 112 l5 5 10 -10" stroke-opacity="0.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-              </g>
-            </svg>
+          <div class="card-art" aria-hidden="true" style="opacity:0.86;">
+            <div class="art-stage">
+              <div class="lens-row">
+                <div class="lens-disc lens-1"></div>
+                <div class="lens-disc lens-2"></div>
+                <div class="lens-disc lens-3"></div>
+              </div>
+            </div>
           </div>
           <div class="card-content">
             <div>
