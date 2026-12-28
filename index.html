@@ -437,44 +437,57 @@
       inset: 0;
       width: 100%;
       height: 100%;
+      opacity: 0;
+      transform: scale(0.97);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
     }
 
-    .ngp-scene-spa {
-      animation: ngpShowSpa 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-    }
-
-    .ngp-scene-battle {
-      animation: ngpShowBattle 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    .ngp-art[data-scene="spa"] .ngp-scene-spa,
+    .ngp-art[data-scene="battle"] .ngp-scene-battle {
+      opacity: 1;
+      transform: scale(1);
     }
 
     .ngp-battle-pan {
       width: 135%;
       height: 100%;
-      animation: ngpPan 8s linear infinite;
+      transform: translateX(0%);
+      transition: transform 4.2s linear;
       will-change: transform;
     }
 
-    @keyframes ngpShowSpa {
-      0%, 34%   { opacity: 1; transform: scale(1); }
-      46%, 86%  { opacity: 0; transform: scale(1.05); }
-      100%      { opacity: 1; transform: scale(1); }
+    .ngp-art[data-scene="battle"] .ngp-battle-pan {
+      transform: translateX(-22%);
     }
 
-    @keyframes ngpShowBattle {
-      0%, 34%   { opacity: 0; transform: scale(0.97); }
-      46%, 86%  { opacity: 1; transform: scale(1); }
-      100%      { opacity: 0; transform: scale(0.97); }
+    .ngp-dots {
+      position: absolute;
+      right: 16px;
+      bottom: 14px;
+      display: flex;
+      gap: 6px;
+      z-index: 4;
+      opacity: 0.7;
     }
 
-    @keyframes ngpPan {
-      0%, 34%   { transform: translateX(0%); }
-      92%, 100% { transform: translateX(-24%); }
+    .ngp-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--art-ink);
+      opacity: 0.25;
+      transition: opacity 0.3s ease, transform 0.3s var(--spring);
+    }
+
+    .ngp-art[data-scene="spa"] .ngp-dot-spa,
+    .ngp-art[data-scene="battle"] .ngp-dot-battle {
+      opacity: 0.85;
+      transform: scale(1.25);
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .orb, .ambient-orb-orbit, .featured-sheen, .ngp-scene-spa, .ngp-scene-battle, .ngp-battle-pan { animation: none; }
-      .ngp-scene-battle { opacity: 0; }
+      .orb, .ambient-orb-orbit, .featured-sheen { animation: none; }
       html { scroll-behavior: auto; }
       .reveal { opacity: 1; transform: none; transition: none; }
       .cursor-glow { display: none; }
@@ -1313,7 +1326,7 @@
 
         <!-- Nigerian Grand Prix -->
         <button class="card glass glass-interactive tilt-card reveal" style="--delay:40ms" type="button" data-project="nigerian-gp">
-          <div class="card-art ngp-art" aria-hidden="true">
+          <div class="card-art ngp-art" id="ngpArt" data-scene="spa" aria-hidden="true">
             <!-- Subtle checkered flag border trim -->
             <div class="ngp-checker top"></div>
             <div class="ngp-checker bottom"></div>
@@ -1386,6 +1399,10 @@
                   <text x="360" y="198" text-anchor="middle" fill="currentColor" fill-opacity="0.34" font-family="Inter,sans-serif" font-size="9.5" letter-spacing="0.16em">WHEEL TO WHEEL</text>
                 </svg>
               </div>
+            </div>
+            <div class="ngp-dots" aria-hidden="true">
+              <span class="ngp-dot ngp-dot-spa"></span>
+              <span class="ngp-dot ngp-dot-battle"></span>
             </div>
           </div>
           <div class="card-content">
@@ -2027,6 +2044,31 @@
         copyBtn.textContent = "gloryyusuf20@gmail.com";
       }
     });
+
+    // ─── Nigerian GP card: reliable Spa <-> F1 battle transition + instant hover flip ───
+    const ngpArt = document.getElementById("ngpArt");
+    const ngpCard = document.querySelector('[data-project="nigerian-gp"]');
+    if (ngpArt) {
+      let ngpState = "spa";
+      let ngpHovering = false;
+      const setNgpScene = (scene) => {
+        ngpState = scene;
+        ngpArt.setAttribute("data-scene", scene);
+      };
+      setInterval(() => {
+        if (!ngpHovering) setNgpScene(ngpState === "spa" ? "battle" : "spa");
+      }, 3800);
+      if (ngpCard) {
+        ngpCard.addEventListener("pointerenter", () => {
+          ngpHovering = true;
+          setNgpScene("battle");
+        });
+        ngpCard.addEventListener("pointerleave", () => {
+          ngpHovering = false;
+          setNgpScene("spa");
+        });
+      }
+    }
 
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
