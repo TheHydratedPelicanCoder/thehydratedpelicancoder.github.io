@@ -9,13 +9,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* ─── Design Tokens (Light Daylight Glass default, zero purple/neon) ─── */
+    /* ─── Design Tokens (Clear optical glass + livelier natural colour, zero neon slop) ─── */
     :root {
-      --bg: #eef1f5;
-      --bg-orb-1: rgba(196, 218, 246, 0.9);
-      --bg-orb-2: rgba(232, 237, 244, 0.92);
-      --bg-orb-3: rgba(203, 230, 222, 0.72);
-      --cursor-glow: rgba(120, 170, 235, 0.22);
+      --bg: #eef2f7;
+      --bg-orb-1: rgba(96, 165, 250, 0.42);   /* sunlit sky blue */
+      --bg-orb-2: rgba(251, 191, 128, 0.36);  /* warm daylight amber */
+      --bg-orb-3: rgba(52, 211, 170, 0.32);   /* soft coastal teal */
+      --cursor-glow: rgba(56, 148, 240, 0.24);
 
       /* Clear, see-through optical liquid glass defaults (not milky frosted) */
       --glass-intensity: 0.32;
@@ -66,13 +66,13 @@
       --max: 1060px;
     }
 
-    /* ─── Calm Obsidian Dark Mode (real glass rim light, zero neon) ─── */
+    /* ─── Calm Obsidian Dark Mode (real glass rim light + subtle marine/amber colour) ─── */
     [data-theme="dark"] {
-      --bg: #0c0e12;
-      --bg-orb-1: rgba(54, 82, 120, 0.42);
-      --bg-orb-2: rgba(32, 38, 48, 0.78);
-      --bg-orb-3: rgba(30, 68, 62, 0.34);
-      --cursor-glow: rgba(120, 175, 245, 0.14);
+      --bg: #0b0e13;
+      --bg-orb-1: rgba(37, 99, 235, 0.28);
+      --bg-orb-2: rgba(217, 119, 6, 0.16);
+      --bg-orb-3: rgba(13, 148, 136, 0.24);
+      --cursor-glow: rgba(96, 165, 250, 0.18);
 
       --glass: rgba(24, 28, 36, var(--glass-alpha));
       --glass-strong: rgba(20, 24, 32, var(--glass-strong-alpha));
@@ -295,11 +295,45 @@
       transform: translateY(0) scale(1);
     }
 
+    /* ─── Hero Word-by-Word Text Entrance (Apple keynote restraint) ─── */
+    .hero h1 .word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(28px) scale(0.96);
+      filter: blur(8px);
+      animation: wordRise 0.85s var(--ease) forwards;
+      animation-delay: calc(var(--i, 0) * 75ms + 80ms);
+      will-change: transform, opacity, filter;
+    }
+
+    @keyframes wordRise {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    .hero-fade {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: softRise 0.8s var(--ease) forwards;
+      animation-delay: var(--fd, 420ms);
+    }
+
+    @keyframes softRise {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .orb { animation: none; }
       html { scroll-behavior: auto; }
       .reveal { opacity: 1; transform: none; transition: none; }
       .cursor-glow { display: none; }
+      .hero h1 .word, .hero-fade { opacity: 1; transform: none; filter: none; animation: none; }
     }
 
     /* ─── Floating Navigation Pill ─── */
@@ -662,13 +696,56 @@
     }
 
     .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 0.78rem;
-      color: var(--ink-muted);
-      padding: 4px 10px;
+      font-weight: 500;
+      color: var(--chip-ink, var(--ink-muted));
+      padding: 4px 10px 4px 8px;
       border-radius: var(--radius-pill);
-      background: var(--glass-edge);
+      background: var(--chip-bg, var(--glass-edge));
+      border: 1px solid var(--chip-border, transparent);
       white-space: nowrap;
+      transition: transform 0.25s var(--spring), background-color 0.2s ease;
     }
+
+    .chip svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .glass-interactive:hover .chip {
+      transform: translateY(-1px);
+    }
+
+    .chip-ts     { --chip-bg: rgba(49,120,198,0.12); --chip-border: rgba(49,120,198,0.24); --chip-ink: #1f5fa6; }
+    .chip-rust   { --chip-bg: rgba(206,66,43,0.11);  --chip-border: rgba(206,66,43,0.22);  --chip-ink: #a83320; }
+    .chip-http   { --chip-bg: rgba(13,148,136,0.11); --chip-border: rgba(13,148,136,0.22); --chip-ink: #0f766e; }
+    .chip-py     { --chip-bg: rgba(55,118,171,0.12); --chip-border: rgba(55,118,171,0.24); --chip-ink: #275d8c; }
+    .chip-mlops  { --chip-bg: rgba(5,150,105,0.11);  --chip-border: rgba(5,150,105,0.22);  --chip-ink: #047857; }
+    .chip-fast   { --chip-bg: rgba(0,150,136,0.11);  --chip-border: rgba(0,150,136,0.24);  --chip-ink: #00796b; }
+    .chip-docker { --chip-bg: rgba(36,150,237,0.12); --chip-border: rgba(36,150,237,0.24); --chip-ink: #146db5; }
+    .chip-tf     { --chip-bg: rgba(92,78,229,0.10);  --chip-border: rgba(92,78,229,0.22);  --chip-ink: #4338ca; }
+    .chip-cicd   { --chip-bg: rgba(217,119,6,0.11);  --chip-border: rgba(217,119,6,0.24);  --chip-ink: #b45309; }
+    .chip-node   { --chip-bg: rgba(51,153,51,0.11);  --chip-border: rgba(51,153,51,0.22);  --chip-ink: #267326; }
+    .chip-aws    { --chip-bg: rgba(230,126,0,0.11);  --chip-border: rgba(230,126,0,0.24);  --chip-ink: #b36200; }
+    .chip-html   { --chip-bg: rgba(227,79,38,0.11);  --chip-border: rgba(227,79,38,0.22);  --chip-ink: #b83b1a; }
+
+    [data-theme="dark"] .chip-ts     { --chip-ink: #7cb6f5; }
+    [data-theme="dark"] .chip-rust   { --chip-ink: #f39582; }
+    [data-theme="dark"] .chip-http   { --chip-ink: #5eead4; }
+    [data-theme="dark"] .chip-py     { --chip-ink: #7cc0f7; }
+    [data-theme="dark"] .chip-mlops  { --chip-ink: #6ee7b7; }
+    [data-theme="dark"] .chip-fast   { --chip-ink: #5eead4; }
+    [data-theme="dark"] .chip-docker { --chip-ink: #7cc4ff; }
+    [data-theme="dark"] .chip-tf     { --chip-ink: #a5b4fc; }
+    [data-theme="dark"] .chip-cicd   { --chip-ink: #fcd34d; }
+    [data-theme="dark"] .chip-node   { --chip-ink: #86efac; }
+    [data-theme="dark"] .chip-aws    { --chip-ink: #fdba74; }
+    [data-theme="dark"] .chip-html   { --chip-ink: #fca5a5; }
 
     .arrow-link {
       font-size: var(--text-sm);
@@ -1018,17 +1095,19 @@
 
   <main id="top">
     <!-- Hero -->
-    <section class="hero reveal">
-      <div class="status-pill glass">
-        <span class="status-dot" aria-hidden="true"></span>
-        Open to remote roles &amp; contract builds
-      </div>
-      <h1>Systems built with calm clarity.</h1>
-      <p>
+    <section class="hero">
+      <h1>
+        <span class="word" style="--i:0">Systems</span>
+        <span class="word" style="--i:1">built</span>
+        <span class="word" style="--i:2">with</span>
+        <span class="word" style="--i:3">calm</span>
+        <span class="word" style="--i:4">clarity.</span>
+      </h1>
+      <p class="hero-fade" style="--fd:460ms">
         I’m Glory Yusuf — a DevOps &amp; automation engineer studying final-year architecture.
         I design reliable cloud infrastructure, practical software pipelines, and interfaces that stay out of the way.
       </p>
-      <div class="hero-actions">
+      <div class="hero-actions hero-fade" style="--fd:580ms">
         <a class="btn btn-primary" href="#work">View selected work</a>
         <a class="btn btn-ghost" href="#contact">Get in touch</a>
       </div>
@@ -1070,11 +1149,7 @@
               </p>
             </div>
             <div class="card-foot">
-              <div class="stack-row">
-                <span class="chip">TypeScript</span>
-                <span class="chip">Rust / Soroban</span>
-                <span class="chip">HTTP 402</span>
-              </div>
+              <div class="stack-row" data-chips="TypeScript,Rust / Soroban,HTTP 402"></div>
               <span class="arrow-link">Inspect &rarr;</span>
             </div>
           </div>
@@ -1099,10 +1174,7 @@
               <p>Structured Python pipeline automating sentiment model preprocessing, evaluation, and repeatable deployment workflows.</p>
             </div>
             <div class="card-foot">
-              <div class="stack-row">
-                <span class="chip">Python</span>
-                <span class="chip">MLOps</span>
-              </div>
+              <div class="stack-row" data-chips="Python,MLOps"></div>
               <span class="arrow-link">Inspect &rarr;</span>
             </div>
           </div>
@@ -1129,10 +1201,7 @@
               <p>Containerized inference endpoint designed to package models cleanly for consistent cloud deployments.</p>
             </div>
             <div class="card-foot">
-              <div class="stack-row">
-                <span class="chip">FastAPI</span>
-                <span class="chip">Docker</span>
-              </div>
+              <div class="stack-row" data-chips="FastAPI,Docker"></div>
               <span class="arrow-link">Inspect &rarr;</span>
             </div>
           </div>
@@ -1158,7 +1227,7 @@
               <p>Repeatable two-tier AWS infrastructure defined entirely as code.</p>
             </div>
             <div class="card-foot">
-              <span class="chip">Terraform</span>
+              <div class="stack-row" data-chips="Terraform"></div>
               <span class="arrow-link">Inspect &rarr;</span>
             </div>
           </div>
@@ -1186,7 +1255,7 @@
               <p>Exports Substack posts into clean Markdown with a browsable local HTML archive.</p>
             </div>
             <div class="card-foot">
-              <span class="chip">Python</span>
+              <div class="stack-row" data-chips="Python"></div>
               <span class="arrow-link">Inspect &rarr;</span>
             </div>
           </div>
@@ -1213,7 +1282,7 @@
               <p>End-to-end build, containerize, and serve pipeline for a loan approval classifier.</p>
             </div>
             <div class="card-foot">
-              <span class="chip">CI/CD</span>
+              <div class="stack-row" data-chips="CI/CD"></div>
               <span class="arrow-link">Inspect &rarr;</span>
             </div>
           </div>
@@ -1404,6 +1473,77 @@
       }
     };
 
+    // ─── Brand-coloured tech chips with crisp inline SVG logos ───
+    const CHIP_META = {
+      "TypeScript": {
+        cls: "chip-ts",
+        icon: '<svg viewBox="0 0 24 24" fill="currentColor"><rect width="24" height="24" rx="4" fill="#3178C6"/><text x="12" y="17.2" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-weight="700" font-size="11">TS</text></svg>'
+      },
+      "Rust / Soroban": {
+        cls: "chip-rust",
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7.5"/><path d="M9 15V9h4a2 2 0 0 1 0 4H9m4 0 2.2 2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      },
+      "HTTP 402": {
+        cls: "chip-http",
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/></svg>'
+      },
+      "Python": {
+        cls: "chip-py",
+        icon: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 2c-3 0-2.8 1.3-2.8 1.3v2.4h5.7v.8H7S4.5 6.2 4.5 11.4c0 5.2 2.2 5 2.2 5h1.3v-2.4s-.1-2.2 2.2-2.2h3.8s2.1 0 2.1-2V4.5S16.4 2 12 2zm-1.8 1.4a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6z" fill="#3776AB"/><path d="M12 22c3 0 2.8-1.3 2.8-1.3v-2.4H9.1v-.8H17s2.5.3 2.5-4.9c0-5.2-2.2-5-2.2-5H16v2.4s.1 2.2-2.2 2.2H10s-2.1 0-2.1 2v5.3S7.6 22 12 22zm1.8-1.4a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6z" fill="#FFD43B"/></svg>'
+      },
+      "MLOps": {
+        cls: "chip-mlops",
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="18" r="2.2"/><circle cx="12" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M7.5 16.2L10.8 8m2.4 0 3.3 8.2M8.2 18h7.6"/></svg>'
+      },
+      "FastAPI": {
+        cls: "chip-fast",
+        icon: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#009688"/><path d="M13 6l-5 7h3.8L10.8 18l5-7H12l1-5z" fill="#fff"/></svg>'
+      },
+      "Docker": {
+        cls: "chip-docker",
+        icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.9 9.5h2.1v2.1h-2.1zm-2.6 0h2.1v2.1h-2.1zm-2.6 0h2.1v2.1H8.7zm-2.6 0h2.1v2.1H6.1zm5.2-2.6h2.1V9h-2.1zm-2.6 0h2.1V9H8.7zm2.6-2.6h2.1v2.1h-2.1zM22 12.1c-.5-.3-1.6-.4-2.4-.2-.1-.9-.7-1.6-1.4-2.1l-.4-.3-.3.4c-.4.6-.5 1.7-.1 2.5-.3.2-.9.4-1.7.4H2.3c-.2 1.1-.1 3.4 1.3 5.2 1.1 1.4 2.8 2.2 5.1 2.2 4.8 0 8.4-2.2 10.1-6.2.7 0 2.2 0 3-1.5l.2-.4z"/></svg>'
+      },
+      "Terraform": {
+        cls: "chip-tf",
+        icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 3.2v5.4l4.7 2.7V5.9L9.5 3.2zm5.2 3v5.4l4.7-2.7V3.5l-4.7 2.7zM4.3 6.2v5.4L9 14.3V8.9L4.3 6.2zm5.2 6.2v5.4l4.7 2.7v-5.4l-4.7-2.7z"/></svg>'
+      },
+      "CI/CD": {
+        cls: "chip-cicd",
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.6"/><path d="M20 4v4.6h-4.6"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.4"/><path d="M4 20v-4.6h4.6"/></svg>'
+      },
+      "Node.js": {
+        cls: "chip-node",
+        icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5L3.5 7.4v9.2L12 21.5l8.5-4.9V7.4L12 2.5zm0 2.3l6.5 3.7v7.5L12 19.7l-6.5-3.7V8.5L12 4.8z"/></svg>'
+      },
+      "AWS": {
+        cls: "chip-aws",
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14.5c4.5 3.2 11.5 3.2 16 0"/><path d="M18 13l2.2 1.4-1.2 2.3"/></svg>'
+      },
+      "HTML": {
+        cls: "chip-html",
+        icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3l1.5 16.2L12 21l6.5-1.8L20 3H4zm12.8 5.2H9l.2 2.2h7.4l-.6 6.2L12 18l-4-1.4-.3-3h2.1l.1 1.4 2.1.7 2.1-.7.2-2.5H7.3L6.8 6.1h10.2l-.2 2.1z"/></svg>'
+      },
+      "HCL": {
+        cls: "chip-tf",
+        icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 3.2v5.4l4.7 2.7V5.9L9.5 3.2zm5.2 3v5.4l4.7-2.7V3.5l-4.7 2.7zM4.3 6.2v5.4L9 14.3V8.9L4.3 6.2zm5.2 6.2v5.4l4.7 2.7v-5.4l-4.7-2.7z"/></svg>'
+      },
+      "Stellar Testnet": {
+        cls: "chip-ts",
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 16L20 8M4 12l16-8M4 20l16-8"/></svg>'
+      }
+    };
+
+    function renderChips(container, names) {
+      container.innerHTML = names.map((name) => {
+        const m = CHIP_META[name] || { cls: "", icon: "" };
+        return `<span class="chip ${m.cls}">${m.icon}${name}</span>`;
+      }).join("");
+    }
+
+    document.querySelectorAll("[data-chips]").forEach((el) => {
+      renderChips(el, el.dataset.chips.split(",").map((s) => s.trim()).filter(Boolean));
+    });
+
     const root = document.documentElement;
 
     // ─── Smooth global cursor-following soft glow (lerped via rAF) ───
@@ -1546,7 +1686,7 @@
       sheetTitle.textContent = p.title;
       sheetSummary.textContent = p.summary;
       sheetProblem.textContent = p.problem;
-      sheetStack.innerHTML = p.stack.map((s) => `<span class="chip">${s}</span>`).join("");
+      renderChips(sheetStack, p.stack);
       sheetLink.href = p.url;
       backdrop.classList.add("open");
       document.body.style.overflow = "hidden";
